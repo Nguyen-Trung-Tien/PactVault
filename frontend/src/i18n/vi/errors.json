@@ -1,0 +1,44 @@
+{
+  "auth": {
+    "invalidCredentials": "Email hoặc mật khẩu không chính xác.",
+    "tokenExpired": "Phiên đăng nhập đã hết hạn. Đang làm mới phiên...",
+    "tokenReuseDetected": "Phát hiện bất thường bảo mật trên phiên đăng nhập. Vui lòng đăng nhập lại.",
+    "forbiddenRole": "Vai trò hiện tại không có quyền truy cập chức năng này.",
+    "forbiddenScope": "Bạn không có quyền thao tác trên tài nguyên này."
+  },
+  "common": {
+    "validationFailed": "Dữ liệu đầu vào không hợp lệ. Vui lòng kiểm tra lại các trường thông tin.",
+    "notFound": "Không tìm thấy dữ liệu được yêu cầu.",
+    "rateLimitExceeded": "Bạn thao tác quá nhanh. Vui lòng thử lại sau ít phút.",
+    "network": "Không thể kết nối tới máy chủ Backend.",
+    "unknown": "Đã xảy ra lỗi không xác định. Vui lòng thử lại."
+  },
+  "pact": {
+    "scoreTooLow": "Điểm Pact phải đạt tối thiểu 80 và không còn lỗi nghiêm trọng trước khi khóa.",
+    "termsModifiedAfterScan": "Điều khoản đã thay đổi sau lần quét gần nhất. Vui lòng quét lại trước khi khóa.",
+    "invalidTransition": "Không thể chuyển trạng thái cam kết từ trạng thái hiện tại.",
+    "participantsNotReady": "Chưa đủ tất cả thành viên được mời chấp nhận tham gia cam kết."
+  },
+  "ledger": {
+    "insufficientFunds": "Số dư khả dụng trong ví không đủ để thực hiện giao dịch này.",
+    "imbalanceDetected": "Hệ thống phát hiện sai lệch cân bằng sổ cái. Giao dịch đã bị chặn để bảo vệ an toàn.",
+    "idempotencyRequired": "Thiếu khóa chống trùng lặp giao dịch. Vui lòng thử lại.",
+    "idempotencyConflict": "Khóa giao dịch đã được sử dụng cho một yêu cầu khác."
+  },
+  "checkin": {
+    "windowExpired": "Đã quá hạn nộp minh chứng cho kỳ kiểm tra này.",
+    "selfFlagForbidden": "Bạn không thể tự gắn cờ tranh chấp đối với minh chứng của chính mình.",
+    "invalidFile": "Định dạng tệp không được hỗ trợ hoặc vượt quá giới hạn 10MB."
+  },
+  "dispute": {
+    "alreadyResolved": "Tranh chấp này đã được phân xử và đóng trước đó.",
+    "conflictOfInterest": "Trọng tài viên không thể phân xử cam kết mà mình là thành viên tham gia.",
+    "reasonRequired": "Bắt buộc phải nhập lý do phân xử khi ra phán quyết."
+  },
+  "rule": {
+    "invalidRegex": "Biểu thức chính quy (Regex) không hợp lệ."
+  },
+  "admin": {
+    "lastSuperAdmin": "Không thể hạ quyền hoặc vô hiệu hóa quản trị viên tối cao cuối cùng."
+  }
+}

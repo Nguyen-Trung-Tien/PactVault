@@ -1,0 +1,15 @@
+{
+  "title": "Danh sách Cam kết",
+  "create": "Tạo Cam kết mới",
+  "lockPact": "Khóa & Ký quỹ",
+  "cancelPact": "Hủy Cam kết",
+  "scoreLabel": "Điểm kiểm toán điều khoản",
+  "status": {
+    "DRAFT": "Bản nháp",
+    "READY": "Sẵn sàng khóa",
+    "LOCKED": "Đang khóa ký quỹ",
+    "DISPUTED": "Đang tranh chấp",
+    "COMPLETED": "Hoàn thành",
+    "CANCELLED": "Đã hủy"
+  }
+}

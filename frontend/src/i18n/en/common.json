@@ -15,9 +15,83 @@
     "timestampLabel": "Checked At",
     "retry": "Retry"
   },
-  "errors": {
-    "common": {
-      "network": "Unable to reach Backend API server"
-    }
+  "nav": {
+    "dashboard": "Overview",
+    "pacts": "Pacts",
+    "studio": "Pact Studio",
+    "wallet": "Escrow Wallet",
+    "disputes": "Disputes",
+    "notifications": "Notifications",
+    "settings": "Settings",
+    "adminQueue": "Arbitration Queue",
+    "adminRules": "Clause Rules",
+    "adminLedger": "Ledger Reconciliation",
+    "adminUsers": "Users",
+    "adminAuditLogs": "Audit Logs",
+    "portalLabel": "Member Portal",
+    "adminLabel": "Operations Center",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu"
+  },
+  "actions": {
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "close": "Close",
+    "save": "Save changes",
+    "retry": "Retry",
+    "copy": "Copy",
+    "copied": "Copied to clipboard",
+    "search": "Search...",
+    "submit": "Submit",
+    "back": "Back",
+    "viewAll": "View all"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "language": {
+    "label": "Language",
+    "vi": "Tiếng Việt",
+    "en": "English",
+    "switchTo": "Switch language"
+  },
+  "table": {
+    "noResults": "No matching records found",
+    "noResultsDesc": "Try adjusting your filters or search query.",
+    "pageOf": "Page {page} of {totalPages}",
+    "rowsPerPage": "Rows",
+    "previous": "Previous",
+    "next": "Next",
+    "totalItems": "{total} total"
+  },
+  "states": {
+    "emptyTitle": "No data yet",
+    "emptyDesc": "Records will appear here once activity begins.",
+    "errorTitle": "Unable to load data",
+    "errorDesc": "Something went wrong while communicating with the server. Please try again.",
+    "forbiddenTitle": "Access restricted",
+    "forbiddenDesc": "Your account does not have permission to perform this action."
+  },
+  "confirm": {
+    "reasonLabel": "Reason",
+    "reasonPlaceholder": "Enter a detailed reason (required for audit trail)...",
+    "reasonRequired": "Please provide a reason before confirming"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "You are all caught up",
+    "markAllRead": "Mark all as read",
+    "unreadCount": "{count} unread"
+  },
+  "fintech": {
+    "hashLabel": "SHA-256 Digest",
+    "hashFullTitle": "Full SHA-256 Hash",
+    "scoreLabel": "Pact Score",
+    "scoreThreshold": "Lock threshold: {threshold}%",
+    "countdownExpired": "Expired",
+    "countdownRemaining": "Remaining"
   }
 }

@@ -1,0 +1,15 @@
+{
+  "title": "Pacts",
+  "create": "Create New Pact",
+  "lockPact": "Lock & Fund Escrow",
+  "cancelPact": "Cancel Pact",
+  "scoreLabel": "Clause Audit Score",
+  "status": {
+    "DRAFT": "Draft",
+    "READY": "Ready to Lock",
+    "LOCKED": "Escrow Locked",
+    "DISPUTED": "Disputed",
+    "COMPLETED": "Completed",
+    "CANCELLED": "Cancelled"
+  }
+}

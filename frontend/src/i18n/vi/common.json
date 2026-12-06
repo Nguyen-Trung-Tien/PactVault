@@ -15,9 +15,83 @@
     "timestampLabel": "Thời gian kiểm tra",
     "retry": "Thử lại"
   },
-  "errors": {
-    "common": {
-      "network": "Không thể kết nối tới máy chủ Backend"
-    }
+  "nav": {
+    "dashboard": "Tổng quan",
+    "pacts": "Cam kết",
+    "studio": "Phòng soạn Pact",
+    "wallet": "Ví ký quỹ",
+    "disputes": "Tranh chấp",
+    "notifications": "Thông báo",
+    "settings": "Cài đặt",
+    "adminQueue": "Hàng đợi phân xử",
+    "adminRules": "Luật kiểm toán",
+    "adminLedger": "Đối soát sổ cái",
+    "adminUsers": "Người dùng",
+    "adminAuditLogs": "Nhật ký kiểm toán",
+    "portalLabel": "Cổng thành viên",
+    "adminLabel": "Trung tâm điều hành",
+    "openMenu": "Mở menu điều hướng",
+    "closeMenu": "Đóng menu điều hướng"
+  },
+  "actions": {
+    "confirm": "Xác nhận",
+    "cancel": "Hủy",
+    "close": "Đóng",
+    "save": "Lưu thay đổi",
+    "retry": "Thử lại",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép vào bộ nhớ tạm",
+    "search": "Tìm kiếm...",
+    "submit": "Gửi",
+    "back": "Quay lại",
+    "viewAll": "Xem tất cả"
+  },
+  "theme": {
+    "label": "Giao diện",
+    "light": "Sáng",
+    "dark": "Tối",
+    "system": "Hệ thống"
+  },
+  "language": {
+    "label": "Ngôn ngữ",
+    "vi": "Tiếng Việt",
+    "en": "English",
+    "switchTo": "Chuyển ngôn ngữ"
+  },
+  "table": {
+    "noResults": "Không tìm thấy dữ liệu phù hợp",
+    "noResultsDesc": "Thử thay đổi bộ lọc hoặc từ khóa tìm kiếm.",
+    "pageOf": "Trang {page} / {totalPages}",
+    "rowsPerPage": "Số dòng",
+    "previous": "Trước",
+    "next": "Tiếp",
+    "totalItems": "Tổng {total} mục"
+  },
+  "states": {
+    "emptyTitle": "Chưa có dữ liệu",
+    "emptyDesc": "Dữ liệu sẽ hiển thị tại đây khi có phát sinh mới.",
+    "errorTitle": "Không thể tải dữ liệu",
+    "errorDesc": "Đã xảy ra sự cố khi kết nối với hệ thống. Vui lòng thử lại.",
+    "forbiddenTitle": "Không có quyền truy cập",
+    "forbiddenDesc": "Tài khoản của bạn không có quyền thực hiện thao tác này."
+  },
+  "confirm": {
+    "reasonLabel": "Lý do thực hiện",
+    "reasonPlaceholder": "Nhập lý do chi tiết (bắt buộc cho nhật ký kiểm toán)...",
+    "reasonRequired": "Vui lòng nhập lý do trước khi xác nhận"
+  },
+  "notifications": {
+    "title": "Thông báo",
+    "empty": "Bạn chưa có thông báo mới nào",
+    "markAllRead": "Đánh dấu tất cả đã đọc",
+    "unreadCount": "{count} chưa đọc"
+  },
+  "fintech": {
+    "hashLabel": "Mã băm SHA-256",
+    "hashFullTitle": "Toàn bộ chuỗi SHA-256",
+    "scoreLabel": "Điểm Pact",
+    "scoreThreshold": "Ngưỡng khóa: {threshold}%",
+    "countdownExpired": "Đã hết hạn",
+    "countdownRemaining": "Còn lại"
   }
 }

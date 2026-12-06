@@ -13,12 +13,24 @@ export default getRequestConfig(async () => {
   const cookieLocale = cookieStore.get('NEXT_LOCALE')?.value;
   const locale: SupportedLocale = isSupportedLocale(cookieLocale) ? cookieLocale : 'vi';
 
-  const common = (await import(`./${locale}/common.json`)) as {
-    default: AbstractIntlMessages;
-  };
+  const [common, errors, auth, pacts, wallet, admin] = await Promise.all([
+    import(`./${locale}/common.json`) as Promise<{ default: AbstractIntlMessages }>,
+    import(`./${locale}/errors.json`) as Promise<{ default: AbstractIntlMessages }>,
+    import(`./${locale}/auth.json`) as Promise<{ default: AbstractIntlMessages }>,
+    import(`./${locale}/pacts.json`) as Promise<{ default: AbstractIntlMessages }>,
+    import(`./${locale}/wallet.json`) as Promise<{ default: AbstractIntlMessages }>,
+    import(`./${locale}/admin.json`) as Promise<{ default: AbstractIntlMessages }>,
+  ]);
 
   return {
     locale,
-    messages: common.default,
+    messages: {
+      ...common.default,
+      errors: errors.default,
+      auth: auth.default,
+      pacts: pacts.default,
+      wallet: wallet.default,
+      admin: admin.default,
+    },
   };
 });

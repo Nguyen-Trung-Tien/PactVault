@@ -1,0 +1,44 @@
+{
+  "auth": {
+    "invalidCredentials": "Incorrect email or password.",
+    "tokenExpired": "Your session has expired. Refreshing credentials...",
+    "tokenReuseDetected": "Security anomaly detected on your session. Please sign in again.",
+    "forbiddenRole": "Your current role does not have permission for this action.",
+    "forbiddenScope": "You do not have access to this resource."
+  },
+  "common": {
+    "validationFailed": "Validation failed. Please review the highlighted fields.",
+    "notFound": "The requested resource could not be found.",
+    "rateLimitExceeded": "Too many requests. Please wait a moment and try again.",
+    "network": "Unable to reach Backend API server.",
+    "unknown": "An unexpected error occurred. Please try again."
+  },
+  "pact": {
+    "scoreTooLow": "Pact Score must reach at least 80 with zero critical findings before locking.",
+    "termsModifiedAfterScan": "Pact terms were modified after the last scan. Please re-scan before locking.",
+    "invalidTransition": "This pact cannot transition from its current status.",
+    "participantsNotReady": "All invited participants must accept before the pact can be locked."
+  },
+  "ledger": {
+    "insufficientFunds": "Insufficient available balance in your wallet for this transaction.",
+    "imbalanceDetected": "Ledger imbalance detected. Transaction aborted for financial safety.",
+    "idempotencyRequired": "Missing transaction idempotency key. Please retry.",
+    "idempotencyConflict": "This idempotency key was already used with a different payload."
+  },
+  "checkin": {
+    "windowExpired": "The submission window for this check-in has expired.",
+    "selfFlagForbidden": "You cannot flag your own check-in submission.",
+    "invalidFile": "Unsupported file type or file size exceeds the 10MB limit."
+  },
+  "dispute": {
+    "alreadyResolved": "This dispute has already been resolved and closed.",
+    "conflictOfInterest": "An arbitrator cannot adjudicate a pact in which they are a participant.",
+    "reasonRequired": "A resolution reason is required when issuing a verdict."
+  },
+  "rule": {
+    "invalidRegex": "The provided regular expression pattern is invalid."
+  },
+  "admin": {
+    "lastSuperAdmin": "Cannot demote or deactivate the last remaining Super Admin."
+  }
+}

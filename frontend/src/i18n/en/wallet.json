@@ -1,0 +1,9 @@
+{
+  "title": "Escrow Wallet",
+  "available": "Available Balance",
+  "escrow": "Locked in Escrow",
+  "disputeHold": "Dispute Hold",
+  "topup": "Top Up",
+  "withdraw": "Withdraw",
+  "ledgerTitle": "Transaction Ledger"
+}

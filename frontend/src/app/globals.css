@@ -1,6 +1,24 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
+  --bg-canvas: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --border-hairline: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --accent-primary: #4f46e5;
+  --accent-primary-foreground: #ffffff;
+  --status-escrow: #0284c7;
+  --status-verified: #059669;
+  --status-risk-medium: #d97706;
+  --status-risk-high: #dc2626;
+  --backdrop-blur-surface: rgba(248, 250, 252, 0.8);
+}
+
+.dark {
+  color-scheme: dark;
   --bg-canvas: #090d16;
   --bg-card: #111827;
   --bg-elevated: #1e293b;
@@ -8,10 +26,26 @@
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
   --accent-primary: #6366f1;
+  --accent-primary-foreground: #ffffff;
   --status-escrow: #38bdf8;
   --status-verified: #34d399;
   --status-risk-medium: #fbbf24;
   --status-risk-high: #f87171;
+  --backdrop-blur-surface: rgba(9, 13, 22, 0.8);
+}
+
+@theme inline {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@keyframes skeletonShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
 }
 
 @layer base {
@@ -21,4 +55,21 @@
     color: var(--text-primary);
     overflow-x: clip;
   }
+}
+
+.progressive-blur {
+  background-color: var(--backdrop-blur-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bg-elevated) 25%,
+    color-mix(in srgb, var(--bg-elevated) 75%, var(--text-secondary) 12%) 50%,
+    var(--bg-elevated) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.6s ease-in-out infinite;
 }
