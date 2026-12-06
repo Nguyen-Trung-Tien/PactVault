@@ -1,17 +1,17 @@
 'use client';
 
 import {
-  Bell,
   BookOpenCheck,
+  BookTemplate,
   FileSignature,
   Gavel,
   LayoutDashboard,
+  LogOut,
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
   Scale,
   ScrollText,
-  Settings,
   ShieldAlert,
   ShieldCheck,
   Users,
@@ -19,14 +19,20 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useTranslations } from 'next-intl';
-import { useState, type ReactNode } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { useLocale, useTranslations } from 'next-intl';
+import { useMemo, useState, type ReactNode } from 'react';
 import { LanguageSwitcher } from '@/components/shared/language-switcher';
-import { NotificationPopover } from '@/components/shared/notification-popover';
+import { NotificationPopover, type NotificationItem } from '@/components/shared/notification-popover';
 import { ThemeToggle } from '@/components/shared/theme-toggle';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { useAuth } from '@/features/auth/auth-provider';
+import {
+  useMarkAllNotificationsRead,
+  useMarkNotificationRead,
+  useNotifications,
+} from '@/features/notifications/api';
 import { cn } from '@/shared/lib/cn';
 
 export interface AppNavItem {
@@ -39,10 +45,9 @@ const PORTAL_NAV_ITEMS: AppNavItem[] = [
   { href: '/dashboard', labelKey: 'nav.dashboard', icon: LayoutDashboard },
   { href: '/pacts', labelKey: 'nav.pacts', icon: FileSignature },
   { href: '/pacts/new', labelKey: 'nav.studio', icon: ShieldCheck },
+  { href: '/templates', labelKey: 'nav.templates', icon: BookTemplate },
   { href: '/wallet', labelKey: 'nav.wallet', icon: Wallet },
   { href: '/disputes', labelKey: 'nav.disputes', icon: ShieldAlert },
-  { href: '/notifications', labelKey: 'nav.notifications', icon: Bell },
-  { href: '/settings', labelKey: 'nav.settings', icon: Settings },
 ];
 
 const ADMIN_NAV_ITEMS: AppNavItem[] = [
@@ -60,9 +65,40 @@ export interface AppShellProps {
 
 export function AppShell({ variant, children }: AppShellProps) {
   const t = useTranslations();
+  const locale = useLocale();
   const pathname = usePathname();
+  const router = useRouter();
+  const { user, isAuthenticated, logout } = useAuth();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const notificationsQuery = useNotifications(isAuthenticated);
+  const markReadMutation = useMarkNotificationRead();
+  const markAllReadMutation = useMarkAllNotificationsRead();
+
+  const notificationItems: NotificationItem[] = useMemo(() => {
+    const rows = notificationsQuery.data ?? [];
+    return rows.map((item) => ({
+      id: item.id,
+      title: locale === 'vi' ? item.titleVi : item.titleEn,
+      body: (locale === 'vi' ? item.bodyVi : item.bodyEn) ?? undefined,
+      createdAt: new Intl.DateTimeFormat(locale === 'vi' ? 'vi-VN' : 'en-US', {
+        dateStyle: 'short',
+        timeStyle: 'short',
+      }).format(new Date(item.createdAt)),
+      read: item.isRead,
+    }));
+  }, [locale, notificationsQuery.data]);
+
+  const unreadCount = useMemo(
+    () => notificationItems.filter((item) => !item.read).length,
+    [notificationItems],
+  );
+
+  const handleLogout = async () => {
+    await logout();
+    router.replace('/login');
+  };
 
   const navItems = variant === 'admin' ? ADMIN_NAV_ITEMS : PORTAL_NAV_ITEMS;
   const workspaceLabel = variant === 'admin' ? t('nav.adminLabel') : t('nav.portalLabel');
@@ -173,9 +209,31 @@ export function AppShell({ variant, children }: AppShellProps) {
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5">
-            <NotificationPopover />
+            {user ? (
+              <span className="hidden max-w-44 truncate text-xs text-[var(--text-secondary)] sm:inline-block">
+                {user.fullName}
+              </span>
+            ) : null}
+            <NotificationPopover
+              items={notificationItems}
+              unreadCount={unreadCount}
+              onMarkRead={(id) => markReadMutation.mutate(id)}
+              onMarkAllRead={() => markAllReadMutation.mutate()}
+            />
             <LanguageSwitcher />
             <ThemeToggle />
+            {user ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                onClick={handleLogout}
+                title={t('auth.logout')}
+                aria-label={t('auth.logout')}
+              >
+                <LogOut className="h-4 w-4" />
+              </Button>
+            ) : null}
           </div>
         </header>
 

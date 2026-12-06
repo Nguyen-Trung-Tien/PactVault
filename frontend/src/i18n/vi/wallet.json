@@ -1,9 +1,40 @@
 {
   "title": "Ví Ký Quỹ",
+  "subtitle": "Quản lý số dư Sổ cái Kép VND, nạp/rút giả lập và tra cứu lịch sử giao dịch.",
   "available": "Số dư khả dụng",
   "escrow": "Đang khóa ký quỹ",
-  "disputeHold": "Tạm giữ tranh chấp",
-  "topup": "Nạp tiền",
-  "withdraw": "Rút tiền",
-  "ledgerTitle": "Sổ cái giao dịch"
+  "disputeHold": "Đang đóng băng tranh chấp",
+  "topup": "Nạp ví giả lập",
+  "withdraw": "Rút ví giả lập",
+  "topupDesc": "Tạo bút toán FAUCET_TOPUP (10.000 – 500.000.000 VND) kèm khóa chống trùng lặp.",
+  "withdrawDesc": "Tạo bút toán FAUCET_WITHDRAW từ Số dư khả dụng (tối thiểu 10.000 VND).",
+  "amountLabel": "Số tiền (VND)",
+  "amountPlaceholder": "Ví dụ: 500000",
+  "amountInvalid": "Số tiền phải từ 10.000 đến 500.000.000 VND",
+  "topupSuccess": "Nạp tiền vào ví khả dụng thành công",
+  "withdrawSuccess": "Rút tiền từ ví khả dụng thành công",
+  "ledgerTitle": "Sổ cái giao dịch",
+  "allTxTypes": "Tất cả loại giao dịch",
+  "fromDate": "Từ ngày",
+  "toDate": "Đến ngày",
+  "clearFilters": "Xóa bộ lọc",
+  "columns": {
+    "time": "Thời gian",
+    "txType": "Loại giao dịch",
+    "direction": "Chiều",
+    "amount": "Số tiền",
+    "balanceAfter": "Số dư sau GD",
+    "reference": "Tham chiếu"
+  },
+  "txTypes": {
+    "FAUCET_TOPUP": "Nạp ví giả lập",
+    "FAUCET_WITHDRAW": "Rút ví giả lập",
+    "ESCROW_LOCK": "Khóa cọc ký quỹ",
+    "DISPUTE_FREEZE": "Đóng băng tranh chấp",
+    "DISPUTE_UNFREEZE": "Giải tỏa tranh chấp",
+    "SETTLEMENT_REFUND": "Hoàn cọc tất toán",
+    "SETTLEMENT_REWARD": "Thưởng hoàn thành",
+    "SETTLEMENT_FORFEIT": "Tịch thu cọc vi phạm",
+    "ROUNDING_ADJUSTMENT": "Điều chỉnh làm tròn"
+  }
 }
