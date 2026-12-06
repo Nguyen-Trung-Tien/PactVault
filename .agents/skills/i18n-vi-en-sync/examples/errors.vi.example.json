@@ -1,0 +1,7 @@
+{
+  "errors": {
+    "pact": {
+      "scoreTooLow": "Điểm chặt chẽ điều khoản ({currentScore}/100) chưa đạt ngưỡng tối thiểu {requiredScore}."
+    }
+  }
+}

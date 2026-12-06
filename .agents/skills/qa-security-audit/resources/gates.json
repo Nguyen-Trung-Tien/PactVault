@@ -1,0 +1,4 @@
+{
+  "gates": ["typecheck", "lint", "test", "i18n:check"],
+  "securityChecks": ["rbac", "idor", "idempotency", "for-update", "zod-env"]
+}

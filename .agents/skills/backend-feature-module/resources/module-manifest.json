@@ -1,0 +1,4 @@
+{
+  "requiredSubfolders": ["domain", "application", "infrastructure", "presentation"],
+  "forbiddenInDomain": ["@nestjs/", "drizzle-orm", "pg", "infrastructure/"]
+}

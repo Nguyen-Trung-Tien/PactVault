@@ -1,0 +1,5 @@
+{
+  "dbPort": 5433,
+  "dbName": "pactvault_dev",
+  "moneyType": "bigint"
+}

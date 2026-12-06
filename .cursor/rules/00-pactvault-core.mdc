@@ -1,0 +1,15 @@
+---
+description: PactVault core architecture, security, ledger, and UI governance rules
+globs: ["**/*"]
+alwaysApply: true
+---
+
+# PactVault Core Rules
+
+Always follow `AGENTS.md`, `docs/00..08`, and all `.agents/rules/*.md`:
+- **Architecture:** Strict separation of `backend/` (NestJS Clean Architecture: `domain`, `application`, `infrastructure`, `presentation`) and `frontend/` (Next.js App Router + React 19). `domain/` has zero framework/DB imports.
+- **TypeScript:** `strict: true`, `noUncheckedIndexedAccess: true`. Never use `any`.
+- **API & Errors:** Envelope `{ success, data, meta }` / `{ success, error: { code, details, requestId } }`. Sync FE types via `openapi-typescript`.
+- **DB & Ledger:** Append-only Drizzle migrations. `bigint` VND for money. Double-Entry Ledger ($\sum \text{Debit} = \sum \text{Credit}$) with `ORDER BY id ASC FOR UPDATE` and `Idempotency-Key`.
+- **UI/UX:** Bento Grid + Modern Minimalism + Dark Elevation. Zero emojis (`lucide-react` only). TanStack Query + `nuqs` + `react-hook-form` + `zod`. Anti-scroll (`h-dvh`, `overflow-x-clip`, `min-w-0`).
+- **Security:** Hard `@Roles()` + `ScopeGuard` on BE. Zod `.env` validation on boot.

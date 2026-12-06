@@ -1,0 +1,4 @@
+{
+  "requiredStates": ["loadingSkeleton", "emptyState", "errorState", "pendingDisable"],
+  "breakpointsPx": [360, 768, 1280, 2560]
+}

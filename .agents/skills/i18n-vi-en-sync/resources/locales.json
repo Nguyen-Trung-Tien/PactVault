@@ -1,0 +1,5 @@
+{
+  "defaultLocale": "vi",
+  "supportedLocales": ["vi", "en"],
+  "namespaces": ["common", "auth", "pacts", "wallet", "disputes", "admin", "errors"]
+}
