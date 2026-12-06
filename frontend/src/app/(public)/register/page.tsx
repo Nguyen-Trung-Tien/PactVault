@@ -13,6 +13,7 @@ import { ThemeToggle } from '@/components/shared/theme-toggle';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { PasswordInput } from '@/components/ui/password-input';
 import {
   Select,
   SelectContent,
@@ -135,9 +136,8 @@ export default function RegisterPage() {
                 >
                   {t('auth.passwordLabel')}
                 </label>
-                <Input
+                <PasswordInput
                   id="register-password"
-                  type="password"
                   autoComplete="new-password"
                   placeholder={t('auth.passwordPlaceholder')}
                   {...form.register('password')}

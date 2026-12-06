@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Loader2, ShieldCheck } from 'lucide-react';
+import { Check, Copy, Loader2, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -13,6 +13,7 @@ import { ThemeToggle } from '@/components/shared/theme-toggle';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { PasswordInput } from '@/components/ui/password-input';
 import { useAuth } from '@/features/auth/auth-provider';
 import { loginSchema, type LoginFormValues } from '@/features/auth/schemas';
 import { getLocalizedErrorMessage } from '@/shared/api/use-api-error';
@@ -29,9 +30,22 @@ function LoginContent() {
   const searchParams = useSearchParams();
   const { login } = useAuth();
   const [serverError, setServerError] = useState<string | null>(null);
+  const [copiedDemoPass, setCopiedDemoPass] = useState(false);
 
   const isDev = process.env.NODE_ENV === 'development';
   const demoPassword = process.env['NEXT_PUBLIC_DEMO_PASSWORD'] ?? '';
+  const effectiveDemoPassword = demoPassword || 'PactVaultDev!2026';
+
+  const handleCopyDemoPassword = async () => {
+    try {
+      await navigator.clipboard.writeText(effectiveDemoPassword);
+      setCopiedDemoPass(true);
+      toast.success(t('auth.demoPasswordCopied'));
+      setTimeout(() => setCopiedDemoPass(false), 2000);
+    } catch {
+      // Clipboard API may be unavailable in insecure contexts
+    }
+  };
 
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -98,7 +112,7 @@ function LoginContent() {
                 <p className="text-xs font-medium text-[var(--text-primary)]">
                   {t('auth.demoTitle')}
                 </p>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   {DEMO_ACCOUNTS.map((account) => (
                     <Button
                       key={account.email}
@@ -111,6 +125,20 @@ function LoginContent() {
                       {t(`auth.${account.roleKey}`)}
                     </Button>
                   ))}
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    className="h-7 gap-1 px-2 text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    onClick={handleCopyDemoPassword}
+                  >
+                    {copiedDemoPass ? (
+                      <Check className="h-3.5 w-3.5 text-[var(--status-verified)]" />
+                    ) : (
+                      <Copy className="h-3.5 w-3.5" />
+                    )}
+                    <span>{t('auth.copyDemoPassword')}</span>
+                  </Button>
                 </div>
                 <p className="text-[11px] text-[var(--text-secondary)]">{t('auth.demoHint')}</p>
               </div>
@@ -142,9 +170,8 @@ function LoginContent() {
                 >
                   {t('auth.passwordLabel')}
                 </label>
-                <Input
+                <PasswordInput
                   id="login-password"
-                  type="password"
                   autoComplete="current-password"
                   placeholder={t('auth.passwordPlaceholder')}
                   {...form.register('password')}
