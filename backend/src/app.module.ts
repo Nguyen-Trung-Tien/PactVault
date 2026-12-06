@@ -1,6 +1,7 @@
 import { type MiddlewareConsumer, Module, type NestModule } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
+import { ScheduleModule } from '@nestjs/schedule';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { LoggerModule } from 'nestjs-pino';
 import { CommonAuthModule } from './common/common-auth.module';
@@ -10,12 +11,17 @@ import { ResponseEnvelopeInterceptor } from './common/interceptors/response-enve
 import { RequestIdMiddleware, type RequestWithId } from './common/middleware/request-id.middleware';
 import { validateEnv } from './config/env.schema';
 import { DatabaseModule } from './infrastructure/database/database.module';
+import { ArbitrationDisputesModule } from './modules/arbitration-disputes/arbitration-disputes.module';
+import { AuditObservabilityModule } from './modules/audit-observability/audit-observability.module';
 import { AuthRbacModule } from './modules/auth-rbac/auth-rbac.module';
+import { CheckinsEvidenceModule } from './modules/checkins-evidence/checkins-evidence.module';
 import { ClauseRulesModule } from './modules/clause-rules/clause-rules.module';
 import { ClauseScannerModule } from './modules/clause-scanner/clause-scanner.module';
 import { EscrowLedgerModule } from './modules/escrow-ledger/escrow-ledger.module';
+import { NotificationsInappModule } from './modules/notifications-inapp/notifications-inapp.module';
 import { PactTemplatesModule } from './modules/pact-templates/pact-templates.module';
 import { PactsLifecycleModule } from './modules/pacts-lifecycle/pacts-lifecycle.module';
+import { SettlementSchedulerModule } from './modules/settlement-scheduler/settlement-scheduler.module';
 import { UsersProfilesModule } from './modules/users-profiles/users-profiles.module';
 
 @Module({
@@ -43,6 +49,7 @@ import { UsersProfilesModule } from './modules/users-profiles/users-profiles.mod
         limit: 100,
       },
     ]),
+    ScheduleModule.forRoot(),
     DatabaseModule,
     CommonAuthModule,
     HealthModule,
@@ -53,6 +60,11 @@ import { UsersProfilesModule } from './modules/users-profiles/users-profiles.mod
     ClauseScannerModule,
     PactTemplatesModule,
     PactsLifecycleModule,
+    NotificationsInappModule,
+    AuditObservabilityModule,
+    CheckinsEvidenceModule,
+    ArbitrationDisputesModule,
+    SettlementSchedulerModule,
   ],
   providers: [
     {

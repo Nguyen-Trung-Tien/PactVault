@@ -3,9 +3,20 @@ import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { AppModule } from '../app.module';
+
+// Ensure OpenAPI generation works even without a local .env file (e.g. CI)
+process.env['NODE_ENV'] ??= 'development';
+process.env['PORT'] ??= '4000';
+process.env['CORS_ORIGIN'] ??= 'http://localhost:3000';
+process.env['DATABASE_URL'] ??= 'postgresql://postgres:postgres@localhost:5433/pactvault_dev';
+process.env['JWT_ACCESS_SECRET'] ??= 'openapi_export_dummy_access_secret_32chars';
+process.env['JWT_REFRESH_SECRET'] ??= 'openapi_export_dummy_refresh_secret_32chars';
+process.env['STORAGE_DRIVER'] ??= 'local';
+process.env['STORAGE_HMAC_SECRET'] ??= 'openapi_export_dummy_storage_hmac_32chars';
+process.env['QUEUE_DRIVER'] ??= 'pg-cron';
 
 async function exportOpenApi(): Promise<void> {
+  const { AppModule } = await import('../app.module');
   const app = await NestFactory.create(AppModule, { logger: false });
   app.setGlobalPrefix('api/v1');
 

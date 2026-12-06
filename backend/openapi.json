@@ -1,0 +1,2441 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "operationId": "HealthController_check",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Service and database are healthy"
+          }
+        },
+        "summary": "Check API and PostgreSQL health",
+        "tags": [
+          "Health"
+        ]
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "operationId": "AuthController_register",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Register a new user account and initialize 3 escrow ledger wallets",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Authenticate user and issue JWT access token + HttpOnly refresh cookie",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "operationId": "AuthController_refresh",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Rotate HttpOnly refresh token and issue a new access token",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "AuthController_logout",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Revoke current refresh session and clear refresh cookie",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/sessions": {
+      "get": {
+        "operationId": "AuthController_listSessions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List active sessions for the authenticated user",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/sessions/{id}": {
+      "delete": {
+        "operationId": "AuthController_revokeSession",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Revoke a specific session owned by the authenticated user",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/users/me": {
+      "get": {
+        "operationId": "UsersController_getMe",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get authenticated user profile",
+        "tags": [
+          "Users"
+        ]
+      },
+      "patch": {
+        "operationId": "UsersController_updateMe",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update authenticated user profile",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/admin/users": {
+      "get": {
+        "operationId": "UsersController_adminListUsers",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "role",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "USER",
+                "ARBITRATOR",
+                "SUPER_ADMIN"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List all users (SUPER_ADMIN only)",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/admin/users/{id}/role": {
+      "patch": {
+        "operationId": "UsersController_adminUpdateUserRole",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminUpdateUserRoleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update user role or active status (SUPER_ADMIN only)",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/wallet/summary": {
+      "get": {
+        "operationId": "WalletController_getSummary",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get authenticated user 3-wallet VND balances",
+        "tags": [
+          "Wallet & Ledger"
+        ]
+      }
+    },
+    "/api/v1/wallet/ledger": {
+      "get": {
+        "operationId": "WalletController_getLedger",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "txType",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "FAUCET_TOPUP",
+                "FAUCET_WITHDRAW",
+                "ESCROW_LOCK",
+                "DISPUTE_FREEZE",
+                "DISPUTE_UNFREEZE",
+                "SETTLEMENT_REFUND",
+                "SETTLEMENT_REWARD",
+                "SETTLEMENT_FORFEIT",
+                "ROUNDING_ADJUSTMENT"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "2026-01-01T00:00:00.000Z",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "2026-12-31T23:59:59.999Z",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List paginated ledger entries for the authenticated user",
+        "tags": [
+          "Wallet & Ledger"
+        ]
+      }
+    },
+    "/api/v1/wallet/topup": {
+      "post": {
+        "operationId": "WalletController_topup",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WalletMutationDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Simulated VND wallet topup (Double-Entry FAUCET_TOPUP)",
+        "tags": [
+          "Wallet & Ledger"
+        ]
+      }
+    },
+    "/api/v1/wallet/withdraw": {
+      "post": {
+        "operationId": "WalletController_withdraw",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WalletMutationDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Simulated VND wallet withdrawal (Double-Entry FAUCET_WITHDRAW)",
+        "tags": [
+          "Wallet & Ledger"
+        ]
+      }
+    },
+    "/api/v1/admin/ledger/reconciliation": {
+      "get": {
+        "operationId": "WalletController_getReconciliation",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Global double-entry ledger reconciliation (SUPER_ADMIN only)",
+        "tags": [
+          "Wallet & Ledger"
+        ]
+      }
+    },
+    "/api/v1/clause-rules": {
+      "get": {
+        "operationId": "ClauseRulesController_list",
+        "parameters": [
+          {
+            "name": "activeOnly",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": true,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List clause rules (default activeOnly=true)",
+        "tags": [
+          "Clause Rules"
+        ]
+      }
+    },
+    "/api/v1/admin/clause-rules": {
+      "post": {
+        "operationId": "ClauseRulesController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateClauseRuleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a new clause rule (SUPER_ADMIN only)",
+        "tags": [
+          "Clause Rules"
+        ]
+      }
+    },
+    "/api/v1/admin/clause-rules/{id}": {
+      "patch": {
+        "operationId": "ClauseRulesController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateClauseRuleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update a clause rule (SUPER_ADMIN only)",
+        "tags": [
+          "Clause Rules"
+        ]
+      }
+    },
+    "/api/v1/admin/clause-rules/sandbox": {
+      "post": {
+        "operationId": "ClauseRulesController_sandbox",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SandboxRuleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Test a draft or active rule set against sample termsJson (SUPER_ADMIN only)",
+        "tags": [
+          "Clause Rules"
+        ]
+      }
+    },
+    "/api/v1/clause-scanner/scan": {
+      "post": {
+        "operationId": "ClauseScannerController_scan",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScanClausesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Analyze pact termsJson against active clause rules (Guest rate-limited or Auth)",
+        "tags": [
+          "Clause Scanner"
+        ]
+      }
+    },
+    "/api/v1/templates": {
+      "get": {
+        "operationId": "PactTemplatesController_list",
+        "parameters": [
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "FITNESS",
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List active bilingual pact templates (Public)",
+        "tags": [
+          "Pact Templates"
+        ]
+      }
+    },
+    "/api/v1/admin/templates": {
+      "post": {
+        "operationId": "PactTemplatesController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTemplateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a new pact template (SUPER_ADMIN only)",
+        "tags": [
+          "Pact Templates"
+        ]
+      }
+    },
+    "/api/v1/pacts": {
+      "get": {
+        "operationId": "PactsController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "DRAFT",
+                "SCANNING",
+                "READY",
+                "LOCKED",
+                "ACTIVE",
+                "DISPUTED",
+                "SETTLING",
+                "SETTLED",
+                "CANCELLED"
+              ]
+            }
+          },
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SOLO",
+                "BILATERAL",
+                "GROUP"
+              ]
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List pacts created by or participated in by the authenticated user",
+        "tags": [
+          "Pacts"
+        ]
+      },
+      "post": {
+        "operationId": "PactsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePactDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a new draft pact (creator auto-added as ACCEPTED)",
+        "tags": [
+          "Pacts"
+        ]
+      }
+    },
+    "/api/v1/pacts/{id}": {
+      "get": {
+        "operationId": "PactsController_getDetail",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get pact detail including immutable termsSnapshot and termsHash",
+        "tags": [
+          "Pacts"
+        ]
+      },
+      "patch": {
+        "operationId": "PactsController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePactDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update a DRAFT or READY pact (Creator only)",
+        "tags": [
+          "Pacts"
+        ]
+      }
+    },
+    "/api/v1/pacts/{id}/invite": {
+      "post": {
+        "operationId": "PactsController_invite",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InviteParticipantsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Invite users by email to a BILATERAL or GROUP pact",
+        "tags": [
+          "Pacts"
+        ]
+      }
+    },
+    "/api/v1/pacts/{id}/accept": {
+      "post": {
+        "operationId": "PactsController_accept",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Accept invitation to participate in a pact",
+        "tags": [
+          "Pacts"
+        ]
+      }
+    },
+    "/api/v1/pacts/{id}/lock": {
+      "post": {
+        "operationId": "PactsController_lock",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Verify ClauseScanner >= 80, freeze termsSnapshot + SHA-256, lock escrow, and generate check-ins",
+        "tags": [
+          "Pacts"
+        ]
+      }
+    },
+    "/api/v1/pacts/{id}/cancel": {
+      "post": {
+        "operationId": "PactsController_cancel",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Cancel a DRAFT or READY pact (Creator only)",
+        "tags": [
+          "Pacts"
+        ]
+      }
+    },
+    "/api/v1/notifications": {
+      "get": {
+        "operationId": "NotificationsController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "unreadOnly",
+            "required": false,
+            "in": "query",
+            "description": "Filter to unread notifications only",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List paginated in-app notifications for the authenticated user",
+        "tags": [
+          "Notifications"
+        ]
+      }
+    },
+    "/api/v1/notifications/{id}/read": {
+      "patch": {
+        "operationId": "NotificationsController_markRead",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Mark a single notification as read",
+        "tags": [
+          "Notifications"
+        ]
+      }
+    },
+    "/api/v1/notifications/read-all": {
+      "post": {
+        "operationId": "NotificationsController_markAllRead",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Mark all unread notifications as read",
+        "tags": [
+          "Notifications"
+        ]
+      }
+    },
+    "/api/v1/admin/audit-logs": {
+      "get": {
+        "operationId": "AuditLogsController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "actorId",
+            "required": false,
+            "in": "query",
+            "description": "Filter by actor user UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "entityType",
+            "required": false,
+            "in": "query",
+            "description": "Filter by entity type (e.g. PACT, CHECKIN, DISPUTE)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "ISO 8601 start timestamp",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "ISO 8601 end timestamp",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List paginated immutable audit logs (ARBITRATOR / SUPER_ADMIN)",
+        "tags": [
+          "Audit & Observability"
+        ]
+      }
+    },
+    "/api/v1/pacts/{id}/checkins": {
+      "get": {
+        "operationId": "CheckinsController_listByPact",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "PENDING",
+                "SUBMITTED",
+                "VERIFIED",
+                "FLAGGED",
+                "REJECTED",
+                "MISSED"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List check-ins for a pact",
+        "tags": [
+          "Check-ins & Evidence"
+        ]
+      }
+    },
+    "/api/v1/checkins/{id}/upload-url": {
+      "post": {
+        "operationId": "CheckinsController_createUploadUrl",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUploadUrlDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Generate a 5-minute signed local upload URL for check-in evidence",
+        "tags": [
+          "Check-ins & Evidence"
+        ]
+      }
+    },
+    "/api/v1/checkins/{id}/submit": {
+      "post": {
+        "operationId": "CheckinsController_submit",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitCheckinDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Submit check-in evidence within pact timezone & grace window",
+        "tags": [
+          "Check-ins & Evidence"
+        ]
+      }
+    },
+    "/api/v1/checkins/{id}/flag": {
+      "post": {
+        "operationId": "CheckinsController_flag",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlagCheckinDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Flag peer check-in as fraudulent, freeze escrow, and open dispute",
+        "tags": [
+          "Check-ins & Evidence"
+        ]
+      }
+    },
+    "/api/v1/uploads/local/{token}": {
+      "put": {
+        "operationId": "UploadsController_uploadLocal",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "image/png": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "image/jpeg": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "image/webp": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "application/pdf": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Upload raw binary evidence to local signed storage (max 5MB)",
+        "tags": [
+          "Uploads"
+        ]
+      }
+    },
+    "/api/v1/disputes/mine": {
+      "get": {
+        "operationId": "DisputesController_listMine",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "OPEN",
+                "UNDER_REVIEW",
+                "RESOLVED_UPHELD",
+                "RESOLVED_PENALIZED",
+                "RESOLVED_CANCELLED"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List disputes involving the authenticated user",
+        "tags": [
+          "Disputes"
+        ]
+      }
+    },
+    "/api/v1/disputes/{id}/rebuttal": {
+      "post": {
+        "operationId": "DisputesController_submitRebuttal",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitRebuttalDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Submit rebuttal note and optional evidence to an open dispute",
+        "tags": [
+          "Disputes"
+        ]
+      }
+    },
+    "/api/v1/admin/arbitration/queue": {
+      "get": {
+        "operationId": "ArbitrationController_queue",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "OPEN",
+                "UNDER_REVIEW",
+                "RESOLVED_UPHELD",
+                "RESOLVED_PENALIZED",
+                "RESOLVED_CANCELLED"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "List arbitration queue sorted by SLA deadline (ARBITRATOR / SUPER_ADMIN)",
+        "tags": [
+          "Arbitration War Room"
+        ]
+      }
+    },
+    "/api/v1/admin/arbitration/{id}": {
+      "get": {
+        "operationId": "ArbitrationController_getDetail",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get War Room detail: termsSnapshot, evidence + rebuttals, and participant stakes",
+        "tags": [
+          "Arbitration War Room"
+        ]
+      }
+    },
+    "/api/v1/admin/arbitration/{id}/dry-run": {
+      "post": {
+        "operationId": "ArbitrationController_dryRun",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DryRunVerdictDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Simulate financial & status impact of a verdict without DB writes",
+        "tags": [
+          "Arbitration War Room"
+        ]
+      }
+    },
+    "/api/v1/admin/arbitration/{id}/resolve": {
+      "post": {
+        "operationId": "ArbitrationController_resolve",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResolveDisputeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Execute arbitration verdict atomically with LedgerService, trustScore, notifications, and audit logs",
+        "tags": [
+          "Arbitration War Room"
+        ]
+      }
+    },
+    "/api/v1/admin/scheduler/trigger": {
+      "post": {
+        "operationId": "SchedulerController_trigger",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Manually trigger a settlement scheduler cycle (SUPER_ADMIN only)",
+        "tags": [
+          "Scheduler"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "PactVault API",
+    "description": "Smart Accountability Pact & Clause-Audited Escrow API",
+    "version": "0.1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "RegisterDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "user@example.com"
+          },
+          "password": {
+            "type": "string",
+            "example": "StrongP@ss123",
+            "minLength": 8,
+            "maxLength": 128
+          },
+          "fullName": {
+            "type": "string",
+            "example": "Nguyen Van A",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "timezone": {
+            "type": "string",
+            "example": "Asia/Ho_Chi_Minh"
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "vi",
+              "en"
+            ],
+            "example": "vi"
+          }
+        },
+        "required": [
+          "email",
+          "password",
+          "fullName"
+        ]
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "user@pactvault.local"
+          },
+          "password": {
+            "type": "string",
+            "example": "PactVault@2026!"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "UpdateMeDto": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "example": "Nguyen Van B",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "timezone": {
+            "type": "string",
+            "example": "Asia/Ho_Chi_Minh"
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "vi",
+              "en"
+            ]
+          }
+        }
+      },
+      "Object": {
+        "type": "object",
+        "properties": {}
+      },
+      "AdminUpdateUserRoleDto": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "USER",
+              "ARBITRATOR",
+              "SUPER_ADMIN"
+            ]
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "role"
+        ]
+      },
+      "WalletMutationDto": {
+        "type": "object",
+        "properties": {
+          "amountVnd": {
+            "type": "number",
+            "example": 500000,
+            "minimum": 10000,
+            "maximum": 500000000
+          }
+        },
+        "required": [
+          "amountVnd"
+        ]
+      },
+      "CreateClauseRuleDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "RULE_CUSTOM_NO_GAMBLING",
+            "maxLength": 64
+          },
+          "ruleType": {
+            "type": "string",
+            "enum": [
+              "REGEX_FORBIDDEN",
+              "KEYWORD_AMBIGUOUS",
+              "REQUIRED_METRIC",
+              "TIMEZONE_MISSING",
+              "ASYMMETRIC_PENALTY"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "CRITICAL",
+              "HIGH",
+              "MEDIUM",
+              "LOW"
+            ]
+          },
+          "weight": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 50,
+            "example": 20
+          },
+          "pattern": {
+            "type": "string",
+            "example": "\\b(cá cược|gamble)\\b"
+          },
+          "targetField": {
+            "type": "string",
+            "example": "objective",
+            "maxLength": 64
+          },
+          "titleVi": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "titleEn": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "descriptionVi": {
+            "type": "string"
+          },
+          "descriptionEn": {
+            "type": "string"
+          },
+          "suggestionVi": {
+            "type": "string"
+          },
+          "suggestionEn": {
+            "type": "string"
+          },
+          "isActive": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "code",
+          "ruleType",
+          "severity",
+          "weight",
+          "pattern",
+          "targetField",
+          "titleVi",
+          "titleEn",
+          "descriptionVi",
+          "descriptionEn",
+          "suggestionVi",
+          "suggestionEn"
+        ]
+      },
+      "UpdateClauseRuleDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "RULE_CUSTOM_NO_GAMBLING",
+            "maxLength": 64
+          },
+          "ruleType": {
+            "type": "string",
+            "enum": [
+              "REGEX_FORBIDDEN",
+              "KEYWORD_AMBIGUOUS",
+              "REQUIRED_METRIC",
+              "TIMEZONE_MISSING",
+              "ASYMMETRIC_PENALTY"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "CRITICAL",
+              "HIGH",
+              "MEDIUM",
+              "LOW"
+            ]
+          },
+          "weight": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 50,
+            "example": 20
+          },
+          "pattern": {
+            "type": "string",
+            "example": "\\b(cá cược|gamble)\\b"
+          },
+          "targetField": {
+            "type": "string",
+            "example": "objective",
+            "maxLength": 64
+          },
+          "titleVi": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "titleEn": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "descriptionVi": {
+            "type": "string"
+          },
+          "descriptionEn": {
+            "type": "string"
+          },
+          "suggestionVi": {
+            "type": "string"
+          },
+          "suggestionEn": {
+            "type": "string"
+          },
+          "isActive": {
+            "type": "boolean",
+            "default": true
+          }
+        }
+      },
+      "SandboxRuleDto": {
+        "type": "object",
+        "properties": {
+          "rule": {
+            "$ref": "#/components/schemas/CreateClauseRuleDto"
+          },
+          "termsJson": {
+            "type": "object",
+            "example": {
+              "objective": "Run 5km outdoors 5 times per week",
+              "evidenceSpec": "Strava GPS screenshot with date and pace",
+              "penaltyClause": "Missing more than 1 check-in forfeits stake",
+              "gracePeriodMinutes": 30,
+              "timezone": "Asia/Ho_Chi_Minh"
+            }
+          }
+        },
+        "required": [
+          "termsJson"
+        ]
+      },
+      "ScanClausesDto": {
+        "type": "object",
+        "properties": {
+          "pactId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "termsJson": {
+            "type": "object",
+            "example": {
+              "objective": "Run 5km outdoors at least 5 times per week",
+              "evidenceSpec": "Strava GPS screenshot showing date, distance >= 5.0km, and pace",
+              "verificationMethod": "PEER_AND_EXIF_CHECK",
+              "penaltyClause": "Missing more than 1 check-in forfeits 100% of stake to completers",
+              "gracePeriodMinutes": 30,
+              "timezone": "Asia/Ho_Chi_Minh"
+            }
+          }
+        },
+        "required": [
+          "termsJson"
+        ]
+      },
+      "CreateTemplateDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "example": "daily-reading-30m",
+            "maxLength": 100
+          },
+          "category": {
+            "type": "string",
+            "example": "LEARNING",
+            "maxLength": 64
+          },
+          "titleVi": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "titleEn": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "descriptionVi": {
+            "type": "string"
+          },
+          "descriptionEn": {
+            "type": "string"
+          },
+          "defaultTermsJson": {
+            "type": "object"
+          },
+          "recommendedStakeVnd": {
+            "type": "number",
+            "minimum": 10000,
+            "example": 500000
+          },
+          "defaultFrequencyHours": {
+            "type": "number",
+            "minimum": 1,
+            "example": 24
+          },
+          "isActive": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "slug",
+          "category",
+          "titleVi",
+          "titleEn",
+          "descriptionVi",
+          "descriptionEn",
+          "defaultTermsJson",
+          "recommendedStakeVnd",
+          "defaultFrequencyHours"
+        ]
+      },
+      "CreatePactDto": {
+        "type": "object",
+        "properties": {
+          "templateId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "example": "30-Day 5km Running Challenge",
+            "minLength": 3,
+            "maxLength": 200
+          },
+          "pactType": {
+            "type": "string",
+            "enum": [
+              "SOLO",
+              "BILATERAL",
+              "GROUP"
+            ],
+            "example": "SOLO"
+          },
+          "stakeAmountVnd": {
+            "type": "number",
+            "minimum": 10000,
+            "example": 500000
+          },
+          "timezone": {
+            "type": "string",
+            "example": "Asia/Ho_Chi_Minh",
+            "maxLength": 64
+          },
+          "checkinFrequencyHours": {
+            "type": "number",
+            "minimum": 1,
+            "example": 24
+          },
+          "maxMissedCheckins": {
+            "type": "number",
+            "minimum": 0,
+            "example": 1
+          },
+          "startsAt": {
+            "type": "string",
+            "example": "2026-12-10T00:00:00.000Z"
+          },
+          "endsAt": {
+            "type": "string",
+            "example": "2026-12-20T00:00:00.000Z"
+          },
+          "termsJson": {
+            "type": "object",
+            "example": {
+              "objective": "Run 5km outdoors at least 5 times per week",
+              "evidenceSpec": "Strava GPS screenshot showing date, distance >= 5.0km, and pace",
+              "verificationMethod": "PEER_AND_EXIF_CHECK",
+              "penaltyClause": "Missing more than 1 check-in forfeits 100% of stake to completers",
+              "gracePeriodMinutes": 30,
+              "timezone": "Asia/Ho_Chi_Minh"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "pactType",
+          "stakeAmountVnd",
+          "timezone",
+          "checkinFrequencyHours",
+          "maxMissedCheckins",
+          "startsAt",
+          "endsAt",
+          "termsJson"
+        ]
+      },
+      "UpdatePactDto": {
+        "type": "object",
+        "properties": {
+          "templateId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "example": "30-Day 5km Running Challenge",
+            "minLength": 3,
+            "maxLength": 200
+          },
+          "pactType": {
+            "type": "string",
+            "enum": [
+              "SOLO",
+              "BILATERAL",
+              "GROUP"
+            ],
+            "example": "SOLO"
+          },
+          "stakeAmountVnd": {
+            "type": "number",
+            "minimum": 10000,
+            "example": 500000
+          },
+          "timezone": {
+            "type": "string",
+            "example": "Asia/Ho_Chi_Minh",
+            "maxLength": 64
+          },
+          "checkinFrequencyHours": {
+            "type": "number",
+            "minimum": 1,
+            "example": 24
+          },
+          "maxMissedCheckins": {
+            "type": "number",
+            "minimum": 0,
+            "example": 1
+          },
+          "startsAt": {
+            "type": "string",
+            "example": "2026-12-10T00:00:00.000Z"
+          },
+          "endsAt": {
+            "type": "string",
+            "example": "2026-12-20T00:00:00.000Z"
+          },
+          "termsJson": {
+            "type": "object",
+            "example": {
+              "objective": "Run 5km outdoors at least 5 times per week",
+              "evidenceSpec": "Strava GPS screenshot showing date, distance >= 5.0km, and pace",
+              "verificationMethod": "PEER_AND_EXIF_CHECK",
+              "penaltyClause": "Missing more than 1 check-in forfeits 100% of stake to completers",
+              "gracePeriodMinutes": 30,
+              "timezone": "Asia/Ho_Chi_Minh"
+            }
+          }
+        }
+      },
+      "InviteParticipantsDto": {
+        "type": "object",
+        "properties": {
+          "emails": {
+            "example": [
+              "friend@pactvault.local"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "emails"
+        ]
+      },
+      "CreateUploadUrlDto": {
+        "type": "object",
+        "properties": {
+          "mimeType": {
+            "type": "string",
+            "enum": [
+              "image/jpeg",
+              "image/png",
+              "image/webp",
+              "application/pdf"
+            ],
+            "example": "image/png"
+          },
+          "sizeBytes": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 5242880,
+            "example": 102400
+          }
+        },
+        "required": [
+          "mimeType",
+          "sizeBytes"
+        ]
+      },
+      "SubmitCheckinDto": {
+        "type": "object",
+        "properties": {
+          "storageKey": {
+            "type": "string",
+            "example": "checkins/00000000-0000-0000-0000-000000000000/file.png"
+          },
+          "mimeType": {
+            "type": "string",
+            "enum": [
+              "image/jpeg",
+              "image/png",
+              "image/webp",
+              "application/pdf"
+            ],
+            "example": "image/png"
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000,
+            "example": "Completed 5.2km morning run"
+          }
+        },
+        "required": [
+          "storageKey",
+          "mimeType"
+        ]
+      },
+      "FlagCheckinDto": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 1000,
+            "example": "Screenshot timestamp appears edited"
+          }
+        },
+        "required": [
+          "reason"
+        ]
+      },
+      "SubmitRebuttalDto": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string",
+            "example": "Here is the original Strava GPX export and timestamped photo."
+          },
+          "storageKey": {
+            "type": "string",
+            "example": "checkins/00000000-0000-0000-0000-000000000000/rebuttal.png"
+          }
+        },
+        "required": [
+          "note"
+        ]
+      },
+      "DryRunVerdictDto": {
+        "type": "object",
+        "properties": {
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "RESOLVED_UPHELD",
+              "RESOLVED_PENALIZED",
+              "RESOLVED_CANCELLED"
+            ],
+            "example": "RESOLVED_PENALIZED"
+          }
+        },
+        "required": [
+          "verdict"
+        ]
+      },
+      "ResolveDisputeDto": {
+        "type": "object",
+        "properties": {
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "RESOLVED_UPHELD",
+              "RESOLVED_PENALIZED",
+              "RESOLVED_CANCELLED"
+            ],
+            "example": "RESOLVED_PENALIZED"
+          },
+          "resolutionReason": {
+            "type": "string",
+            "minLength": 20,
+            "example": "EXIF metadata and GPS log do not match the required 5km outdoor route."
+          }
+        },
+        "required": [
+          "verdict",
+          "resolutionReason"
+        ]
+      }
+    }
+  }
+}
