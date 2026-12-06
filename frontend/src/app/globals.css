@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #090d16;
+  --bg-card: #111827;
+  --bg-elevated: #1e293b;
+  --border-hairline: rgba(148, 163, 184, 0.14);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --accent-primary: #6366f1;
+  --status-escrow: #38bdf8;
+  --status-verified: #34d399;
+  --status-risk-medium: #fbbf24;
+  --status-risk-high: #f87171;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+}

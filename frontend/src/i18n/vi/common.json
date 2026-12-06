@@ -1,0 +1,23 @@
+{
+  "brand": {
+    "name": "PactVault",
+    "tagline": "Nền tảng Cam kết Trách nhiệm & Ký quỹ Kiểm toán Điều khoản"
+  },
+  "health": {
+    "title": "Trạng thái kết nối hệ thống",
+    "subtitle": "Kiểm tra trực tiếp API Backend và cơ sở dữ liệu PostgreSQL",
+    "checking": "Đang kiểm tra kết nối tới máy chủ...",
+    "connected": "Đã kết nối",
+    "disconnected": "Mất kết nối",
+    "backendLabel": "Máy chủ API (NestJS)",
+    "databaseLabel": "Cơ sở dữ liệu (PostgreSQL 5433)",
+    "requestIdLabel": "Mã truy vết",
+    "timestampLabel": "Thời gian kiểm tra",
+    "retry": "Thử lại"
+  },
+  "errors": {
+    "common": {
+      "network": "Không thể kết nối tới máy chủ Backend"
+    }
+  }
+}

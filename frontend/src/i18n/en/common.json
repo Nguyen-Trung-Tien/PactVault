@@ -1,0 +1,23 @@
+{
+  "brand": {
+    "name": "PactVault",
+    "tagline": "Smart Accountability Pact & Clause-Audited Escrow Platform"
+  },
+  "health": {
+    "title": "System Connectivity Status",
+    "subtitle": "Live probe of Backend API and PostgreSQL database",
+    "checking": "Checking backend connection...",
+    "connected": "Connected",
+    "disconnected": "Disconnected",
+    "backendLabel": "API Server (NestJS)",
+    "databaseLabel": "Database (PostgreSQL 5433)",
+    "requestIdLabel": "Request ID",
+    "timestampLabel": "Checked At",
+    "retry": "Retry"
+  },
+  "errors": {
+    "common": {
+      "network": "Unable to reach Backend API server"
+    }
+  }
+}
