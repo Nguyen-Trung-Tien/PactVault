@@ -593,15 +593,15 @@ export function ArbitrationWarRoom({ disputeId }: { disputeId: string }) {
         </Tabs>
       </div>
 
-      {/* Desktop (xl+): 3-Column Independent Scroll War Room */}
-      <div className="hidden min-w-0 gap-4 xl:grid xl:grid-cols-12">
-        <div className="min-w-0 xl:col-span-4 xl:max-h-[calc(100vh-12rem)] xl:overflow-y-auto xl:pr-1">
+      {/* Desktop (xl+): 3-Column War Room (single outer scroll, sticky Verdict column) */}
+      <div className="hidden min-w-0 items-start gap-4 xl:grid xl:grid-cols-12">
+        <div className="min-w-0 xl:col-span-4">
           {renderTermsColumn()}
         </div>
-        <div className="min-w-0 xl:col-span-4 xl:max-h-[calc(100vh-12rem)] xl:overflow-y-auto xl:pr-1">
+        <div className="min-w-0 xl:col-span-4">
           {renderEvidenceColumn()}
         </div>
-        <div className="min-w-0 xl:col-span-4 xl:max-h-[calc(100vh-12rem)] xl:overflow-y-auto xl:pr-1">
+        <div className="min-w-0 xl:sticky xl:top-20 xl:col-span-4">
           {renderVerdictColumn()}
         </div>
       </div>

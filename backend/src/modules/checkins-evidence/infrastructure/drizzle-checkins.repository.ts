@@ -213,7 +213,7 @@ export class DrizzleCheckinsRepository implements ICheckinsRepository {
 
   async runInTransaction<T>(fn: (tx: ICheckinsTxContext) => Promise<T>): Promise<T> {
     return this.drizzle.db.transaction(async (dbTx) => {
-      const ctx = new DrizzleCheckinsTxContext(dbTx as unknown as DbOrTx);
+      const ctx = new DrizzleCheckinsTxContext(dbTx);
       return fn(ctx);
     });
   }

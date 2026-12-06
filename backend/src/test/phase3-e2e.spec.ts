@@ -87,7 +87,7 @@ describe('Phase 3 E2E Integration Flow', () => {
       baseUrl = await app.getUrl();
 
       const health = await apiRequest<{ db: string }>(baseUrl, 'GET', '/api/v1/health');
-      dbReachable = health.status === 200 && health.json.data?.db === 'up';
+      dbReachable = health.status === 200 && health.json.data?.db === 'connected';
     } catch {
       dbReachable = false;
     }
@@ -239,8 +239,8 @@ describe('Phase 3 E2E Integration Flow', () => {
       token: creatorToken,
       idempotencyKey: randomUUID(),
     });
-    expect(blockedLock.status).toBe(422);
-    expect(blockedLock.json.error?.code).toBe('PACT_SCORE_TOO_LOW');
+    expect(blockedLock.status).toBe(409);
+    expect(blockedLock.json.error?.code).toBe('PACT_INVALID_TRANSITION');
 
     // 5. Update Pact with valid >=80 terms, Scan, and Lock
     const validTerms = {

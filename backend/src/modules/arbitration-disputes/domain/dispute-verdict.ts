@@ -103,7 +103,7 @@ export function computeDryRunPreview(input: {
 
   // RESOLVED_PENALIZED
   let forfeitPoolDeltaVnd = 0;
-  const participants = input.participants.map((p) => {
+  const participants: DryRunParticipantDelta[] = input.participants.map((p): DryRunParticipantDelta => {
     const isAccused = p.userId === input.accusedUserId;
     if (!isAccused || p.status !== 'STAKED') {
       return {
@@ -126,7 +126,7 @@ export function computeDryRunPreview(input: {
       userId: p.userId,
       fullName: p.fullName,
       currentStatus: p.status,
-      projectedStatus: 'FORFEITED' as ParticipantStatus,
+      projectedStatus: 'FORFEITED',
       availableDeltaVnd: 0,
       escrowDeltaVnd: -escrowToForfeit,
       disputeHoldDeltaVnd: -holdToForfeit,

@@ -44,7 +44,7 @@ export class LocalSignedStorageAdapter implements IStoragePort {
     this.hmacSecret = this.configService.get('STORAGE_HMAC_SECRET', { infer: true });
   }
 
-  async createPresignedUpload(input: CreatePresignedUploadInput): Promise<PresignedUploadResult> {
+  createPresignedUpload(input: CreatePresignedUploadInput): Promise<PresignedUploadResult> {
     if (!isAllowedEvidenceMimeType(input.mimeType)) {
       throw new AppException('CHECKIN_INVALID_FILE', HttpStatus.BAD_REQUEST, {
         reason: 'UNSUPPORTED_MIME_TYPE',
@@ -74,11 +74,11 @@ export class LocalSignedStorageAdapter implements IStoragePort {
 
     const token = this.signPayload(payload);
 
-    return {
+    return Promise.resolve({
       uploadUrl: `/api/v1/uploads/local/${token}`,
       storageKey,
       expiresAt: new Date(expMs).toISOString(),
-    };
+    });
   }
 
   async saveUploadedObject(input: SaveUploadedObjectInput): Promise<SaveUploadedObjectResult> {

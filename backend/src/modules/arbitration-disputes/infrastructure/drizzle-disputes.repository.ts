@@ -373,7 +373,7 @@ export class DrizzleDisputesRepository implements IDisputesRepository {
   }
 
   async getWarRoomDetail(disputeId: string): Promise<WarRoomDetail | null> {
-    return fetchWarRoomDetail(this.drizzle.db as unknown as DbOrTx, disputeId, false);
+    return fetchWarRoomDetail(this.drizzle.db, disputeId, false);
   }
 
   async addRebuttal(input: {
@@ -397,7 +397,7 @@ export class DrizzleDisputesRepository implements IDisputesRepository {
 
   async runInTransaction<T>(fn: (tx: IDisputesTxContext) => Promise<T>): Promise<T> {
     return this.drizzle.db.transaction(async (dbTx) => {
-      const ctx = new DrizzleDisputesTxContext(dbTx as unknown as DbOrTx);
+      const ctx = new DrizzleDisputesTxContext(dbTx);
       return fn(ctx);
     });
   }

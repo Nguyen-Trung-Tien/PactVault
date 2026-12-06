@@ -36,7 +36,14 @@ import { UsersProfilesModule } from './modules/users-profiles/users-profiles.mod
         customProps: (req) => ({
           requestId: (req as RequestWithId).requestId ?? 'unknown',
         }),
-        redact: ['req.headers.authorization', 'req.headers.cookie'],
+        redact: [
+          'req.headers.authorization',
+          'req.headers.cookie',
+          'req.body.password',
+          'req.body.refreshToken',
+          '*.password',
+          '*.refreshToken',
+        ],
         transport:
           process.env['NODE_ENV'] !== 'production'
             ? { target: 'pino-pretty', options: { singleLine: true } }
