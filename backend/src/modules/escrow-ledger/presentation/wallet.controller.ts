@@ -8,7 +8,7 @@ import { RolesGuard } from '../../../common/guards/roles.guard';
 import { ScopeGuard } from '../../../common/guards/scope.guard';
 import type { AuthUser } from '../../../common/types/auth-user.type';
 import { LedgerService } from '../application/use-cases/ledger.service';
-import { ListLedgerQueryDto, WalletMutationDto } from './dto/wallet.dto';
+import { ListAdminLedgerQueryDto, ListLedgerQueryDto, WalletMutationDto } from './dto/wallet.dto';
 
 @ApiTags('Wallet & Ledger')
 @ApiBearerAuth()
@@ -62,5 +62,19 @@ export class WalletController {
   @ApiOperation({ summary: 'Global double-entry ledger reconciliation (SUPER_ADMIN only)' })
   async getReconciliation() {
     return this.ledgerService.getReconciliation();
+  }
+
+  @Get('admin/ledger/entries')
+  @Roles('SUPER_ADMIN')
+  @ApiOperation({ summary: 'List all system-wide ledger entries (SUPER_ADMIN only)' })
+  async getAdminEntries(@Query() query: ListAdminLedgerQueryDto) {
+    return this.ledgerService.getAdminLedgerEntries({
+      page: query.page,
+      limit: query.limit,
+      txType: query.txType,
+      direction: query.direction,
+      from: query.from ? new Date(query.from) : undefined,
+      to: query.to ? new Date(query.to) : undefined,
+    });
   }
 }

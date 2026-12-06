@@ -7,6 +7,7 @@ import {
   ledgerAccounts,
   ledgerEntries,
   ledgerTransactions,
+  users,
 } from '../../../infrastructure/database/schema';
 import type {
   LedgerAccountRecord,
@@ -15,11 +16,13 @@ import type {
   LedgerTransactionRecord,
 } from '../domain/ledger.types';
 import type {
+  AdminLedgerEntryView,
   ILedgerRepository,
   ILedgerTxContext,
   InsertEntryInput,
   InsertTransactionInput,
   LedgerEntryView,
+  ListAdminLedgerQuery,
   ListLedgerQuery,
   ReconciliationSummary,
   WalletSummary,
@@ -226,6 +229,65 @@ export class DrizzleLedgerRepository implements ILedgerRepository {
         .from(ledgerEntries)
         .innerJoin(ledgerAccounts, eq(ledgerEntries.accountId, ledgerAccounts.id))
         .innerJoin(ledgerTransactions, eq(ledgerEntries.transactionId, ledgerTransactions.id))
+        .where(whereClause)
+        .orderBy(desc(ledgerEntries.createdAt))
+        .limit(query.limit)
+        .offset(offset),
+      this.drizzle.db
+        .select({ total: count() })
+        .from(ledgerEntries)
+        .innerJoin(ledgerAccounts, eq(ledgerEntries.accountId, ledgerAccounts.id))
+        .innerJoin(ledgerTransactions, eq(ledgerEntries.transactionId, ledgerTransactions.id))
+        .where(whereClause),
+    ]);
+
+    return {
+      items,
+      total: Number(totalRows[0]?.total ?? 0),
+    };
+  }
+
+  async listAllLedgerEntries(
+    query: ListAdminLedgerQuery,
+  ): Promise<{ items: AdminLedgerEntryView[]; total: number }> {
+    const conditions = [];
+    if (query.txType) {
+      conditions.push(eq(ledgerTransactions.txType, query.txType));
+    }
+    if (query.direction) {
+      conditions.push(eq(ledgerEntries.direction, query.direction));
+    }
+    if (query.from) {
+      conditions.push(gte(ledgerEntries.createdAt, query.from));
+    }
+    if (query.to) {
+      conditions.push(lte(ledgerEntries.createdAt, query.to));
+    }
+
+    const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
+    const offset = (query.page - 1) * query.limit;
+
+    const [items, totalRows] = await Promise.all([
+      this.drizzle.db
+        .select({
+          id: ledgerEntries.id,
+          transactionId: ledgerEntries.transactionId,
+          txType: ledgerTransactions.txType,
+          referenceType: ledgerTransactions.referenceType,
+          referenceId: ledgerTransactions.referenceId,
+          accountId: ledgerEntries.accountId,
+          accountType: ledgerAccounts.accountType,
+          direction: ledgerEntries.direction,
+          amountVnd: ledgerEntries.amountVnd,
+          balanceAfterVnd: ledgerEntries.balanceAfterVnd,
+          createdAt: ledgerEntries.createdAt,
+          ownerUserId: ledgerAccounts.userId,
+          ownerEmail: users.email,
+        })
+        .from(ledgerEntries)
+        .innerJoin(ledgerAccounts, eq(ledgerEntries.accountId, ledgerAccounts.id))
+        .innerJoin(ledgerTransactions, eq(ledgerEntries.transactionId, ledgerTransactions.id))
+        .leftJoin(users, eq(ledgerAccounts.userId, users.id))
         .where(whereClause)
         .orderBy(desc(ledgerEntries.createdAt))
         .limit(query.limit)

@@ -1,8 +1,11 @@
-import { Controller, HttpCode, HttpStatus, Param, Put, Req } from '@nestjs/common';
-import { ApiBody, ApiConsumes, ApiOperation, ApiTags } from '@nestjs/swagger';
-import type { Request } from 'express';
+import { Controller, Get, HttpCode, HttpStatus, Param, Put, Query, Req, Res, UseGuards } from '@nestjs/common';
+import { ApiBearerAuth, ApiBody, ApiConsumes, ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
+import type { Request, Response } from 'express';
 import { Public } from '../../../common/decorators/public.decorator';
+import { Roles } from '../../../common/decorators/roles.decorator';
 import { AppException } from '../../../common/exceptions/app.exception';
+import { JwtAuthGuard } from '../../../common/guards/jwt-auth.guard';
+import { RolesGuard } from '../../../common/guards/roles.guard';
 import { CheckinsService } from '../application/use-cases/checkins.service';
 import { MAX_EVIDENCE_SIZE_BYTES } from '../domain/checkin-rules';
 
@@ -26,6 +29,24 @@ export class UploadsController {
     const contentType = req.headers['content-type'] ?? '';
     const body = await this.readRawBody(req, MAX_EVIDENCE_SIZE_BYTES);
     return this.checkinsService.uploadLocal(token, contentType, body);
+  }
+
+  @Get('view')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('ARBITRATOR', 'SUPER_ADMIN', 'USER')
+  @ApiBearerAuth()
+  @ApiQuery({ name: 'key', required: true, type: String })
+  @ApiOperation({ summary: 'View uploaded evidence file by storageKey (authenticated)' })
+  async viewEvidence(@Query('key') key: string, @Res() res: Response) {
+    if (!key || !key.trim()) {
+      throw new AppException('CHECKIN_INVALID_FILE', HttpStatus.BAD_REQUEST, {
+        reason: 'MISSING_STORAGE_KEY',
+      });
+    }
+    const { body, mimeType } = await this.checkinsService.viewEvidence(key.trim());
+    res.setHeader('Content-Type', mimeType);
+    res.setHeader('Cache-Control', 'private, max-age=300');
+    res.send(body);
   }
 
   private readRawBody(req: Request, maxBytes: number): Promise<Buffer> {

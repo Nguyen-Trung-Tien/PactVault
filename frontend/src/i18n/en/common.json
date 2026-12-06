@@ -24,6 +24,7 @@
     "disputes": "Disputes",
     "notifications": "Notifications",
     "settings": "Settings",
+    "adminOverview": "Command Center",
     "adminQueue": "Arbitration Queue",
     "adminRules": "Clause Rules",
     "adminLedger": "Ledger Reconciliation",

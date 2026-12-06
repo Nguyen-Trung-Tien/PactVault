@@ -118,6 +118,10 @@ class InMemoryLedgerStore implements ILedgerRepository {
     return Promise.resolve({ items: [], total: 0 });
   }
 
+  listAllLedgerEntries() {
+    return Promise.resolve({ items: [], total: 0 });
+  }
+
   getReconciliationSummary() {
     return Promise.resolve({
       balanced: true,

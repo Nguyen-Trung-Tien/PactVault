@@ -25,8 +25,14 @@ export interface SaveUploadedObjectResult {
   mimeType: string;
 }
 
+export interface ReadUploadedObjectResult {
+  body: Buffer;
+  mimeType: string;
+}
+
 export interface IStoragePort {
   createPresignedUpload(input: CreatePresignedUploadInput): Promise<PresignedUploadResult>;
   saveUploadedObject(input: SaveUploadedObjectInput): Promise<SaveUploadedObjectResult>;
   exists(storageKey: string): Promise<boolean>;
+  readObject(storageKey: string): Promise<ReadUploadedObjectResult>;
 }

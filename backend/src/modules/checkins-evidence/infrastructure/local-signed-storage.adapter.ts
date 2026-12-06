@@ -1,5 +1,5 @@
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
-import { access, mkdir, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, extname, resolve, sep } from 'node:path';
 import { HttpStatus, Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -14,6 +14,7 @@ import type {
   CreatePresignedUploadInput,
   IStoragePort,
   PresignedUploadResult,
+  ReadUploadedObjectResult,
   SaveUploadedObjectInput,
   SaveUploadedObjectResult,
 } from '../domain/storage.port';
@@ -127,6 +128,28 @@ export class LocalSignedStorageAdapter implements IStoragePort {
       return true;
     } catch {
       return false;
+    }
+  }
+
+  async readObject(storageKey: string): Promise<ReadUploadedObjectResult> {
+    const targetPath = this.resolveSafePath(storageKey);
+    try {
+      const body = await readFile(targetPath);
+      const ext = extname(targetPath).toLowerCase();
+      const mimeType =
+        ext === '.png'
+          ? 'image/png'
+          : ext === '.webp'
+            ? 'image/webp'
+            : ext === '.pdf'
+              ? 'application/pdf'
+              : 'image/jpeg';
+      return { body, mimeType };
+    } catch {
+      throw new AppException('RESOURCE_NOT_FOUND', HttpStatus.NOT_FOUND, {
+        entity: 'EvidenceFile',
+        storageKey,
+      });
     }
   }
 

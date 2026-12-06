@@ -132,6 +132,41 @@ export function useAuth(): AuthContextValue {
   return ctx;
 }
 
+function AuthShellSkeleton() {
+  return (
+    <div className="flex h-dvh w-full overflow-hidden bg-[var(--bg-canvas)]">
+      <div className="hidden w-64 shrink-0 border-r border-[var(--border-hairline)] bg-[var(--bg-card)] p-4 lg:block">
+        <Skeleton className="mb-6 h-8 w-36" />
+        <div className="space-y-2">
+          {Array.from({ length: 6 }).map((_, idx) => (
+            <Skeleton key={idx} className="h-9 w-full rounded-xl" />
+          ))}
+        </div>
+      </div>
+      <div className="flex flex-1 flex-col overflow-hidden">
+        <div className="flex h-14 items-center justify-between border-b border-[var(--border-hairline)] px-6">
+          <Skeleton className="h-5 w-32" />
+          <div className="flex items-center gap-2">
+            <Skeleton className="h-8 w-8 rounded-lg" />
+            <Skeleton className="h-8 w-8 rounded-lg" />
+            <Skeleton className="h-8 w-8 rounded-lg" />
+          </div>
+        </div>
+        <div className="flex-1 p-6">
+          <div className="mx-auto max-w-[1440px] space-y-6">
+            <Skeleton className="h-10 w-64" />
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+              <Skeleton className="h-36 rounded-2xl" />
+              <Skeleton className="h-36 rounded-2xl" />
+              <Skeleton className="h-36 rounded-2xl md:col-span-2" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function PortalAuthGuard({ children }: { children: ReactNode }) {
   const { isAuthenticated, isLoading } = useAuth();
   const router = useRouter();
@@ -145,38 +180,34 @@ export function PortalAuthGuard({ children }: { children: ReactNode }) {
   }, [isAuthenticated, isLoading, pathname, router]);
 
   if (isLoading || !isAuthenticated) {
-    return (
-      <div className="flex h-dvh w-full overflow-hidden bg-[var(--bg-canvas)]">
-        <div className="hidden w-64 shrink-0 border-r border-[var(--border-hairline)] bg-[var(--bg-card)] p-4 lg:block">
-          <Skeleton className="mb-6 h-8 w-36" />
-          <div className="space-y-2">
-            {Array.from({ length: 6 }).map((_, idx) => (
-              <Skeleton key={idx} className="h-9 w-full rounded-xl" />
-            ))}
-          </div>
-        </div>
-        <div className="flex flex-1 flex-col overflow-hidden">
-          <div className="flex h-14 items-center justify-between border-b border-[var(--border-hairline)] px-6">
-            <Skeleton className="h-5 w-32" />
-            <div className="flex items-center gap-2">
-              <Skeleton className="h-8 w-8 rounded-lg" />
-              <Skeleton className="h-8 w-8 rounded-lg" />
-              <Skeleton className="h-8 w-8 rounded-lg" />
-            </div>
-          </div>
-          <div className="flex-1 p-6">
-            <div className="mx-auto max-w-[1440px] space-y-6">
-              <Skeleton className="h-10 w-64" />
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-                <Skeleton className="h-36 rounded-2xl" />
-                <Skeleton className="h-36 rounded-2xl" />
-                <Skeleton className="h-36 rounded-2xl md:col-span-2" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
+    return <AuthShellSkeleton />;
+  }
+
+  return <>{children}</>;
+}
+
+export function AdminAuthGuard({ children }: { children: ReactNode }) {
+  const { user, isAuthenticated, isLoading } = useAuth();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const hasAdminAccess =
+    isAuthenticated && (user?.role === 'ARBITRATOR' || user?.role === 'SUPER_ADMIN');
+
+  useEffect(() => {
+    if (isLoading) return;
+    if (!isAuthenticated) {
+      const nextParam = pathname ? `?next=${encodeURIComponent(pathname)}` : '';
+      router.replace(`/login${nextParam}`);
+      return;
+    }
+    if (user?.role === 'USER') {
+      router.replace('/dashboard');
+    }
+  }, [isAuthenticated, isLoading, pathname, router, user?.role]);
+
+  if (isLoading || !hasAdminAccess) {
+    return <AuthShellSkeleton />;
   }
 
   return <>{children}</>;

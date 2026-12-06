@@ -82,6 +82,10 @@ export class CheckinsService {
     });
   }
 
+  async viewEvidence(storageKey: string) {
+    return this.storagePort.readObject(storageKey);
+  }
+
   async submitCheckin(
     checkinId: string,
     userId: string,

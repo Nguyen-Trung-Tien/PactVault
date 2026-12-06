@@ -1,7 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsDateString, IsIn, IsInt, IsOptional, Max, Min } from 'class-validator';
-import type { LedgerTxType } from '../../domain/ledger.types';
+import type { LedgerDirection, LedgerTxType } from '../../domain/ledger.types';
 
 const LEDGER_TX_TYPES: LedgerTxType[] = [
   'FAUCET_TOPUP',
@@ -53,4 +53,13 @@ export class ListLedgerQueryDto {
   @IsOptional()
   @IsDateString()
   to?: string;
+}
+
+const LEDGER_DIRECTIONS: LedgerDirection[] = ['DEBIT', 'CREDIT'];
+
+export class ListAdminLedgerQueryDto extends ListLedgerQueryDto {
+  @ApiPropertyOptional({ enum: LEDGER_DIRECTIONS })
+  @IsOptional()
+  @IsIn(LEDGER_DIRECTIONS)
+  direction?: LedgerDirection;
 }

@@ -4,5 +4,235 @@
   "clauseRules": "Clause Rules",
   "reconciliation": "Double-Entry Reconciliation",
   "users": "User Management",
-  "auditLogs": "Audit Logs"
+  "auditLogs": "Audit Logs",
+  "accessDenied": {
+    "title": "Access Denied",
+    "description": "This section is restricted to SUPER_ADMIN accounts.",
+    "backToArbitration": "Back to Arbitration Queue"
+  },
+  "commandCenter": {
+    "subtitle": "Monitor dispute SLAs, system-wide escrow liquidity, and double-entry ledger health.",
+    "slaAlertsKpi": "SLA At-Risk Disputes (< 6h)",
+    "openDisputesCount": "{count} open disputes",
+    "noSlaBreach": "No urgent breaches",
+    "totalEscrowKpi": "Total System Escrow",
+    "escrowHoldLabel": "SYSTEM_ESCROW_HOLD",
+    "reconciliationKpi": "Ledger Reconciliation",
+    "balanced": "Balanced",
+    "alert": "Alert (Imbalance)",
+    "debitCreditMatch": "Total Debit = Total Credit",
+    "debitCreditMismatch": "Debit/Credit mismatch detected",
+    "schedulerKpi": "Settlement Scheduler",
+    "lastRunLabel": "Last manual run",
+    "neverRun": "Not triggered in this session",
+    "triggerSchedulerBtn": "Trigger Settlement Run",
+    "triggerConfirmTitle": "Trigger manual settlement cycle?",
+    "triggerConfirmDesc": "This will activate due locked pacts, mark overdue check-ins as missed, auto-verify grace-window check-ins, and settle completed pacts.",
+    "triggerSuccess": "Settlement cycle complete: {activated} activated, {missed} missed, {verified} verified, {settled} settled.",
+    "urgentQueueTitle": "Urgent SLA Queue",
+    "urgentQueueDesc": "Highest-priority disputes approaching SLA deadline.",
+    "viewAllQueue": "Open Arbitration Queue",
+    "emptyQueue": "No pending disputes in queue."
+  },
+  "arbitration": {
+    "subtitle": "Dispute arbitration queue sorted by earliest SLA deadline.",
+    "allStatuses": "All statuses",
+    "openWarRoom": "Open War Room",
+    "columns": {
+      "pact": "Pact",
+      "status": "Status",
+      "sla": "SLA Deadline",
+      "flagReason": "Flag Reason",
+      "createdAt": "Created",
+      "action": "Action"
+    },
+    "statuses": {
+      "OPEN": "Open",
+      "UNDER_REVIEW": "Under Review",
+      "RESOLVED_UPHELD": "Upheld",
+      "RESOLVED_PENALIZED": "Penalized",
+      "RESOLVED_CANCELLED": "Cancelled"
+    },
+    "warRoom": {
+      "title": "Arbitration War Room",
+      "backToQueue": "Back to Queue",
+      "tabs": {
+        "terms": "Locked Terms",
+        "evidence": "Evidence & Rebuttals",
+        "verdict": "Verdict & Dry-Run"
+      },
+      "col1Title": "Locked Terms Snapshot",
+      "termsHashLabel": "Terms Snapshot Hash",
+      "stakeLabel": "Stake per participant",
+      "graceLabel": "Grace period",
+      "timezoneLabel": "Pact timezone",
+      "objectiveLabel": "Objective",
+      "evidenceSpecLabel": "Evidence Specification",
+      "penaltyLabel": "Penalty Clause",
+      "col2Title": "Evidence & Two-Party Rebuttals",
+      "submittedEvidence": "Submitted Check-in Evidence",
+      "zoomImage": "Zoom image",
+      "pdfOrFileHint": "Attachment is a PDF or cannot be rendered inline.",
+      "openFile": "Open evidence file",
+      "noEvidenceFile": "No attachment provided.",
+      "flagReasonTitle": "Peer Flag Reason",
+      "rebuttalsTitle": "Rebuttal Thread",
+      "noRebuttals": "No rebuttals submitted yet.",
+      "col3Title": "Verdict Decision Panel",
+      "alreadyResolved": "This dispute has already been resolved",
+      "resolutionReasonLabel": "Issued Resolution Reason",
+      "verdicts": {
+        "RESOLVED_UPHELD": {
+          "title": "Uphold Evidence",
+          "desc": "Verify check-in as valid. Unfreeze dispute hold and preserve accused participant's stake."
+        },
+        "RESOLVED_PENALIZED": {
+          "title": "Mark Fraud & Penalize",
+          "desc": "Forfeit accused participant's stake and distribute evenly among eligible participants."
+        },
+        "RESOLVED_CANCELLED": {
+          "title": "Cancel & Refund All",
+          "desc": "Cancel the pact and refund all locked escrow stakes back to available wallets."
+        }
+      },
+      "dryRunTitle": "Dry-Run Payout Preview",
+      "dryRunLoading": "Simulating double-entry payout...",
+      "dryRunHint": "Select a verdict above to preview exact VND debits and credits.",
+      "nextPactStatus": "Next Pact Status",
+      "roundingRemainder": "Remainder to SYSTEM_ROUNDING_POOL",
+      "payoutColumns": {
+        "participant": "Participant",
+        "credit": "Credit (+)",
+        "debit": "Debit (-)",
+        "nextStatus": "Next Status"
+      },
+      "issueVerdictBtn": "Issue Verdict",
+      "confirmTitle": "Confirm Arbitration Verdict?",
+      "confirmDesc": "This action posts immutable double-entry ledger transactions, updates trust scores, and notifies all parties. It cannot be undone.",
+      "reasonLabel": "Resolution Reason (minimum 20 characters)",
+      "reasonPlaceholder": "Document your evidence analysis and clause justification (min 20 chars)...",
+      "reasonTooShort": "Resolution reason must be at least 20 characters.",
+      "resolveSuccess": "Verdict issued and ledger settled successfully."
+    }
+  },
+  "rules": {
+    "subtitle": "Manage clause audit rules and test patterns in a live sandbox before activation.",
+    "createBtn": "New Rule",
+    "sandboxBtn": "Live Sandbox",
+    "showAll": "Include inactive rules",
+    "columns": {
+      "code": "Rule Code",
+      "type": "Type",
+      "severity": "Severity",
+      "weight": "Weight",
+      "targetField": "Target Field",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "active": "Active",
+    "inactive": "Inactive",
+    "editBtn": "Edit",
+    "testBtn": "Test Sandbox",
+    "toggleConfirmTitle": "Toggle Rule Status?",
+    "toggleConfirmDesc": "Are you sure you want to {action} rule {code}?",
+    "enable": "enable",
+    "disable": "disable",
+    "toggleSuccess": "Clause rule status updated.",
+    "modal": {
+      "createTitle": "Create Clause Rule",
+      "editTitle": "Edit Clause Rule",
+      "code": "Rule Code (e.g. RULE_NO_GAMBLING)",
+      "ruleType": "Rule Type",
+      "severity": "Severity",
+      "weight": "Penalty Weight (1 - 50)",
+      "targetField": "Target Field",
+      "pattern": "Regex / Keyword Pattern",
+      "titleVi": "Title (VI)",
+      "titleEn": "Title (EN)",
+      "descriptionVi": "Description (VI)",
+      "descriptionEn": "Description (EN)",
+      "suggestionVi": "Suggestion (VI)",
+      "suggestionEn": "Suggestion (EN)",
+      "isActive": "Activate immediately",
+      "saveSuccess": "Clause rule saved successfully."
+    },
+    "sandbox": {
+      "title": "Live Rule Sandbox",
+      "description": "Enter sample pact terms to test against the real Clause Scanner Engine.",
+      "testMode": "Test Mode",
+      "modeActive": "Run all active rules",
+      "modeDraft": "Test with selected/draft rule",
+      "objective": "Objective",
+      "evidenceSpec": "Evidence Specification",
+      "penaltyClause": "Penalty Clause",
+      "gracePeriodMinutes": "Grace period (minutes)",
+      "timezone": "Timezone",
+      "runBtn": "Run Sandbox",
+      "scoreLabel": "Simulated Pact Score",
+      "findingsTitle": "Detected Findings ({count})",
+      "noFindings": "No clause issues detected with this rule set."
+    }
+  },
+  "ledger": {
+    "subtitle": "Global Debit/Credit reconciliation, system pool balances, and system-wide ledger entries.",
+    "totalDebits": "Total Debits (Σ Debit)",
+    "totalCredits": "Total Credits (Σ Credit)",
+    "difference": "Variance",
+    "systemPoolsTitle": "System Pool Accounts (SYSTEM_*)",
+    "entriesTitle": "System-Wide Ledger Entries",
+    "allTxTypes": "All transaction types",
+    "allDirections": "All directions",
+    "columns": {
+      "createdAt": "Timestamp",
+      "txType": "Tx Type",
+      "account": "Account",
+      "direction": "Direction",
+      "amount": "Amount (VND)",
+      "balanceAfter": "Balance After",
+      "reference": "Reference"
+    }
+  },
+  "audit": {
+    "subtitle": "Immutable append-only audit trail for sensitive operations and compliance.",
+    "actorPlaceholder": "Filter by Actor UUID...",
+    "allEntities": "All entity types",
+    "viewDiff": "View Diff JSON",
+    "columns": {
+      "createdAt": "Timestamp",
+      "actor": "Actor",
+      "action": "Action",
+      "entity": "Entity",
+      "requestId": "Request ID",
+      "diff": "Details"
+    },
+    "drawer": {
+      "title": "Audit Log Details",
+      "before": "Before State (beforeJson)",
+      "after": "After State (afterJson)",
+      "metadata": "Metadata & Network"
+    }
+  },
+  "users": {
+    "subtitle": "Manage user accounts and RBAC role assignments (USER / ARBITRATOR / SUPER_ADMIN).",
+    "searchPlaceholder": "Search by email or name...",
+    "allRoles": "All roles",
+    "columns": {
+      "user": "User",
+      "role": "Role",
+      "trustScore": "Trust Score",
+      "status": "Status",
+      "createdAt": "Joined",
+      "actions": "Access Control"
+    },
+    "active": "Active",
+    "suspended": "Suspended",
+    "toggleActive": "Toggle status",
+    "roleConfirmTitle": "Confirm Role Assignment?",
+    "roleConfirmDesc": "You are about to change {email}'s role to {role}. API permissions update immediately.",
+    "statusConfirmTitle": "Confirm Account Status Change?",
+    "statusConfirmDesc": "Are you sure you want to {action} account {email}?",
+    "activate": "activate",
+    "deactivate": "suspend",
+    "updateSuccess": "User access updated successfully."
+  }
 }

@@ -43,6 +43,10 @@ export interface ListLedgerQuery {
   to?: Date;
 }
 
+export interface ListAdminLedgerQuery extends ListLedgerQuery {
+  direction?: LedgerDirection;
+}
+
 export interface LedgerEntryView {
   id: string;
   transactionId: string;
@@ -55,6 +59,11 @@ export interface LedgerEntryView {
   amountVnd: number;
   balanceAfterVnd: number;
   createdAt: Date;
+}
+
+export interface AdminLedgerEntryView extends LedgerEntryView {
+  ownerUserId: string | null;
+  ownerEmail: string | null;
 }
 
 export interface WalletSummary {
@@ -83,5 +92,8 @@ export interface ILedgerRepository {
     userId: string,
     query: ListLedgerQuery,
   ): Promise<{ items: LedgerEntryView[]; total: number }>;
+  listAllLedgerEntries(
+    query: ListAdminLedgerQuery,
+  ): Promise<{ items: AdminLedgerEntryView[]; total: number }>;
   getReconciliationSummary(): Promise<ReconciliationSummary>;
 }

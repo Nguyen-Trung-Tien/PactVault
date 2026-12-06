@@ -4,5 +4,235 @@
   "clauseRules": "Quản lý Luật kiểm toán",
   "reconciliation": "Đối soát Sổ cái kép",
   "users": "Quản lý Người dùng",
-  "auditLogs": "Nhật ký Kiểm toán"
+  "auditLogs": "Nhật ký Kiểm toán",
+  "accessDenied": {
+    "title": "Không có quyền truy cập",
+    "description": "Khu vực này chỉ dành cho Quản trị viên cấp cao (SUPER_ADMIN).",
+    "backToArbitration": "Về Hàng đợi phân xử"
+  },
+  "commandCenter": {
+    "subtitle": "Giám sát SLA tranh chấp, thanh khoản quỹ Escrow và trạng thái đối soát toàn hệ thống.",
+    "slaAlertsKpi": "Tranh chấp sắp trễ SLA (< 6h)",
+    "openDisputesCount": "{count} tranh chấp đang mở",
+    "noSlaBreach": "Không có ca quá hạn",
+    "totalEscrowKpi": "Tổng quỹ Escrow hệ thống",
+    "escrowHoldLabel": "SYSTEM_ESCROW_HOLD",
+    "reconciliationKpi": "Đối soát Sổ cái kép",
+    "balanced": "Cân bằng (Balanced)",
+    "alert": "Lệch sổ cái (Alert)",
+    "debitCreditMatch": "Tổng Nợ = Tổng Có",
+    "debitCreditMismatch": "Phát hiện chênh lệch Nợ/Có",
+    "schedulerKpi": "Chu kỳ Chốt sổ tự động",
+    "lastRunLabel": "Lần chạy gần nhất",
+    "neverRun": "Chưa chạy thủ công trong phiên",
+    "triggerSchedulerBtn": "Chạy chốt sổ thủ công",
+    "triggerConfirmTitle": "Chạy chu kỳ chốt sổ thủ công?",
+    "triggerConfirmDesc": "Hệ thống sẽ kích hoạt các Pact đến hạn, đánh dấu check-in quá hạn, tự duyệt check-in qua grace window và tất toán các Pact đã kết thúc.",
+    "triggerSuccess": "Chốt sổ hoàn tất: {activated} kích hoạt, {missed} quá hạn, {verified} tự duyệt, {settled} tất toán.",
+    "urgentQueueTitle": "Hàng đợi SLA khẩn cấp",
+    "urgentQueueDesc": "Các tranh chấp ưu tiên cao nhất sắp đến hạn xử lý.",
+    "viewAllQueue": "Mở Hàng đợi phân xử",
+    "emptyQueue": "Không có tranh chấp nào đang chờ xử lý."
+  },
+  "arbitration": {
+    "subtitle": "Hàng đợi phân xử tranh chấp được sắp xếp theo hạn chót SLA gấp nhất.",
+    "allStatuses": "Tất cả trạng thái",
+    "openWarRoom": "Mở phòng xử",
+    "columns": {
+      "pact": "Cam kết",
+      "status": "Trạng thái",
+      "sla": "Hạn SLA",
+      "flagReason": "Lý do tố cáo",
+      "createdAt": "Ngày tạo",
+      "action": "Thao tác"
+    },
+    "statuses": {
+      "OPEN": "Đang mở",
+      "UNDER_REVIEW": "Đang thụ lý",
+      "RESOLVED_UPHELD": "Chấp nhận bằng chứng",
+      "RESOLVED_PENALIZED": "Phạt cọc gian lận",
+      "RESOLVED_CANCELLED": "Hủy kèo hoàn tiền"
+    },
+    "warRoom": {
+      "title": "Phòng Tác chiến Phân xử",
+      "backToQueue": "Quay lại Hàng đợi",
+      "tabs": {
+        "terms": "Điều khoản khóa",
+        "evidence": "Bằng chứng & Phản biện",
+        "verdict": "Phán quyết & Dry-Run"
+      },
+      "col1Title": "Bản chụp Điều khoản (Đã khóa)",
+      "termsHashLabel": "Mã băm Terms Snapshot",
+      "stakeLabel": "Mức cọc mỗi người",
+      "graceLabel": "Grace period",
+      "timezoneLabel": "Múi giờ Pact",
+      "objectiveLabel": "Mục tiêu cam kết",
+      "evidenceSpecLabel": "Quy chuẩn bằng chứng",
+      "penaltyLabel": "Điều khoản phạt",
+      "col2Title": "Bằng chứng & Luồng phản biện",
+      "submittedEvidence": "Bằng chứng Check-in đã nộp",
+      "zoomImage": "Phóng to ảnh",
+      "pdfOrFileHint": "Tệp đính kèm không phải ảnh hoặc không thể tải trực tiếp.",
+      "openFile": "Mở tệp bằng chứng",
+      "noEvidenceFile": "Không có tệp đính kèm.",
+      "flagReasonTitle": "Lý do tố cáo từ đối tác",
+      "rebuttalsTitle": "Luồng phản biện 2 bên",
+      "noRebuttals": "Chưa có phản biện nào được gửi.",
+      "col3Title": "Bảng chọn Phán quyết",
+      "alreadyResolved": "Tranh chấp này đã được phân xử",
+      "resolutionReasonLabel": "Lý do phán quyết đã ban hành",
+      "verdicts": {
+        "RESOLVED_UPHELD": {
+          "title": "Chấp nhận bằng chứng",
+          "desc": "Check-in hợp lệ. Mở đóng băng tranh chấp và giữ nguyên tiền cọc cho người bị tố cáo."
+        },
+        "RESOLVED_PENALIZED": {
+          "title": "Đánh dấu gian lận & Phạt cọc",
+          "desc": "Tịch thu cọc của người vi phạm và chia đều cho các thành viên hợp lệ."
+        },
+        "RESOLVED_CANCELLED": {
+          "title": "Hủy kèo hoàn tiền",
+          "desc": "Hủy Pact và hoàn trả toàn bộ số dư cọc đang khóa về ví khả dụng của mọi bên."
+        }
+      },
+      "dryRunTitle": "Dự toán dòng tiền (Dry-Run Payout Preview)",
+      "dryRunLoading": "Đang tính toán mô phỏng dòng tiền...",
+      "dryRunHint": "Chọn một phán quyết ở trên để xem trước biến động số dư từng tài khoản.",
+      "nextPactStatus": "Trạng thái Pact sau xử lý",
+      "roundingRemainder": "Số dư lẻ về SYSTEM_ROUNDING_POOL",
+      "payoutColumns": {
+        "participant": "Thành viên",
+        "credit": "Cộng (+)",
+        "debit": "Trừ (-)",
+        "nextStatus": "Trạng thái mới"
+      },
+      "issueVerdictBtn": "Ban hành Phán quyết",
+      "confirmTitle": "Xác nhận ban hành Phán quyết?",
+      "confirmDesc": "Hành động này sẽ ghi sổ cái kép bất biến, cập nhật điểm tin cậy và gửi thông báo cho các bên. Không thể hoàn tác.",
+      "reasonLabel": "Lý do phán quyết (tối thiểu 20 ký tự)",
+      "reasonPlaceholder": "Nhập phân tích bằng chứng và căn cứ điều khoản (tối thiểu 20 ký tự)...",
+      "reasonTooShort": "Lý do phán quyết phải có ít nhất 20 ký tự.",
+      "resolveSuccess": "Đã ban hành phán quyết và tất toán sổ cái thành công."
+    }
+  },
+  "rules": {
+    "subtitle": "Quản lý bộ quy tắc soi lỗ hổng điều khoản và kiểm thử trực tiếp trước khi kích hoạt.",
+    "createBtn": "Tạo Rule mới",
+    "sandboxBtn": "Mở Live Sandbox",
+    "showAll": "Hiện cả Rule đang tắt",
+    "columns": {
+      "code": "Mã Rule",
+      "type": "Loại",
+      "severity": "Mức độ",
+      "weight": "Trọng số",
+      "targetField": "Trường mục tiêu",
+      "status": "Trạng thái",
+      "actions": "Thao tác"
+    },
+    "active": "Đang bật",
+    "inactive": "Đang tắt",
+    "editBtn": "Sửa",
+    "testBtn": "Test Sandbox",
+    "toggleConfirmTitle": "Thay đổi trạng thái Rule?",
+    "toggleConfirmDesc": "Bạn có chắc muốn {action} quy tắc {code}?",
+    "enable": "kích hoạt",
+    "disable": "vô hiệu hóa",
+    "toggleSuccess": "Đã cập nhật trạng thái quy tắc.",
+    "modal": {
+      "createTitle": "Tạo Clause Rule mới",
+      "editTitle": "Chỉnh sửa Clause Rule",
+      "code": "Mã Rule (VD: RULE_NO_GAMBLING)",
+      "ruleType": "Loại quy tắc",
+      "severity": "Mức độ nghiêm trọng",
+      "weight": "Điểm trừ (1 - 50)",
+      "targetField": "Trường áp dụng",
+      "pattern": "Biểu thức Regex / Từ khóa",
+      "titleVi": "Tiêu đề (VI)",
+      "titleEn": "Tiêu đề (EN)",
+      "descriptionVi": "Mô tả lỗi (VI)",
+      "descriptionEn": "Mô tả lỗi (EN)",
+      "suggestionVi": "Gợi ý sửa (VI)",
+      "suggestionEn": "Gợi ý sửa (EN)",
+      "isActive": "Kích hoạt ngay",
+      "saveSuccess": "Đã lưu quy tắc kiểm toán thành công."
+    },
+    "sandbox": {
+      "title": "Live Rule Sandbox",
+      "description": "Nhập nội dung điều khoản mẫu để chạy kiểm tra thực tế qua Clause Scanner Engine.",
+      "testMode": "Chế độ kiểm thử",
+      "modeActive": "Chạy toàn bộ Rule đang bật",
+      "modeDraft": "Chạy kèm Rule nháp đang chọn",
+      "objective": "Mục tiêu (objective)",
+      "evidenceSpec": "Bằng chứng (evidenceSpec)",
+      "penaltyClause": "Điều khoản phạt (penaltyClause)",
+      "gracePeriodMinutes": "Grace period (phút)",
+      "timezone": "Múi giờ",
+      "runBtn": "Chạy Sandbox",
+      "scoreLabel": "Pact Score dự kiến",
+      "findingsTitle": "Các lỗ hổng phát hiện ({count})",
+      "noFindings": "Không phát hiện lỗ hổng nào với bộ quy tắc này."
+    }
+  },
+  "ledger": {
+    "subtitle": "Đối soát tổng Nợ/Có toàn hệ thống, số dư ví hệ thống và nhật ký giao dịch sổ cái kép.",
+    "totalDebits": "Tổng Nợ (Σ Debit)",
+    "totalCredits": "Tổng Có (Σ Credit)",
+    "difference": "Chênh lệch",
+    "systemPoolsTitle": "Số dư các ví hệ thống (SYSTEM_*)",
+    "entriesTitle": "Toàn bộ giao dịch Sổ cái hệ thống",
+    "allTxTypes": "Tất cả loại giao dịch",
+    "allDirections": "Tất cả chiều (Nợ/Có)",
+    "columns": {
+      "createdAt": "Thời gian",
+      "txType": "Loại giao dịch",
+      "account": "Tài khoản",
+      "direction": "Chiều",
+      "amount": "Số tiền (VND)",
+      "balanceAfter": "Số dư sau GD",
+      "reference": "Tham chiếu"
+    }
+  },
+  "audit": {
+    "subtitle": "Nhật ký thao tác nhạy cảm bất biến (Append-only) phục vụ truy vết và kiểm toán.",
+    "actorPlaceholder": "Lọc theo Actor UUID...",
+    "allEntities": "Tất cả loại đối tượng",
+    "viewDiff": "Xem Diff JSON",
+    "columns": {
+      "createdAt": "Thời gian",
+      "actor": "Người thực hiện",
+      "action": "Hành động",
+      "entity": "Đối tượng",
+      "requestId": "Request ID",
+      "diff": "Chi tiết"
+    },
+    "drawer": {
+      "title": "Chi tiết Nhật ký Kiểm toán",
+      "before": "Trạng thái trước (beforeJson)",
+      "after": "Trạng thái sau (afterJson)",
+      "metadata": "Metadata & Mạng"
+    }
+  },
+  "users": {
+    "subtitle": "Quản lý danh sách tài khoản và phân quyền RBAC (USER / ARBITRATOR / SUPER_ADMIN).",
+    "searchPlaceholder": "Tìm theo email hoặc họ tên...",
+    "allRoles": "Tất cả vai trò",
+    "columns": {
+      "user": "Tài khoản",
+      "role": "Vai trò",
+      "trustScore": "Điểm uy tín",
+      "status": "Trạng thái",
+      "createdAt": "Ngày tham gia",
+      "actions": "Phân quyền"
+    },
+    "active": "Hoạt động",
+    "suspended": "Đã khóa",
+    "toggleActive": "Đổi trạng thái",
+    "roleConfirmTitle": "Xác nhận thay đổi vai trò?",
+    "roleConfirmDesc": "Bạn sắp đổi vai trò của {email} thành {role}. Quyền truy cập API sẽ có hiệu lực ngay lập tức.",
+    "statusConfirmTitle": "Xác nhận khóa/mở khóa tài khoản?",
+    "statusConfirmDesc": "Bạn có chắc muốn {action} tài khoản {email}?",
+    "activate": "mở khóa",
+    "deactivate": "tạm khóa",
+    "updateSuccess": "Đã cập nhật quyền người dùng thành công."
+  }
 }

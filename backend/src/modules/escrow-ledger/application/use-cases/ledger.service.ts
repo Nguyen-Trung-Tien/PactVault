@@ -12,6 +12,7 @@ import {
   type ILedgerRepository,
   type ILedgerTxContext,
   LEDGER_REPOSITORY,
+  type ListAdminLedgerQuery,
   type ListLedgerQuery,
   type ReconciliationSummary,
   type WalletSummary,
@@ -282,6 +283,19 @@ export class LedgerService {
 
   async getReconciliation(): Promise<ReconciliationSummary> {
     return this.ledgerRepo.getReconciliationSummary();
+  }
+
+  async getAdminLedgerEntries(query: ListAdminLedgerQuery) {
+    const { items, total } = await this.ledgerRepo.listAllLedgerEntries(query);
+    return {
+      data: items,
+      meta: {
+        page: query.page,
+        limit: query.limit,
+        total,
+        totalPages: Math.max(1, Math.ceil(total / query.limit)),
+      },
+    };
   }
 
   private computePayloadHash(input: ExecuteTransferInput): string {

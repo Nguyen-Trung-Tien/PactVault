@@ -39,6 +39,8 @@ export interface AppNavItem {
   href: string;
   labelKey: string;
   icon: LucideIcon;
+  allowedRoles?: Array<'USER' | 'ARBITRATOR' | 'SUPER_ADMIN'>;
+  exact?: boolean;
 }
 
 const PORTAL_NAV_ITEMS: AppNavItem[] = [
@@ -51,11 +53,27 @@ const PORTAL_NAV_ITEMS: AppNavItem[] = [
 ];
 
 const ADMIN_NAV_ITEMS: AppNavItem[] = [
+  { href: '/admin', labelKey: 'nav.adminOverview', icon: LayoutDashboard, exact: true },
   { href: '/admin/arbitration', labelKey: 'nav.adminQueue', icon: Gavel },
-  { href: '/admin/rules', labelKey: 'nav.adminRules', icon: BookOpenCheck },
-  { href: '/admin/ledger', labelKey: 'nav.adminLedger', icon: Scale },
-  { href: '/admin/users', labelKey: 'nav.adminUsers', icon: Users },
-  { href: '/admin/audit-logs', labelKey: 'nav.adminAuditLogs', icon: ScrollText },
+  {
+    href: '/admin/rules',
+    labelKey: 'nav.adminRules',
+    icon: BookOpenCheck,
+    allowedRoles: ['SUPER_ADMIN'],
+  },
+  {
+    href: '/admin/ledger',
+    labelKey: 'nav.adminLedger',
+    icon: Scale,
+    allowedRoles: ['SUPER_ADMIN'],
+  },
+  {
+    href: '/admin/users',
+    labelKey: 'nav.adminUsers',
+    icon: Users,
+    allowedRoles: ['SUPER_ADMIN'],
+  },
+  { href: '/admin/audit', labelKey: 'nav.adminAuditLogs', icon: ScrollText },
 ];
 
 export interface AppShellProps {
@@ -100,14 +118,22 @@ export function AppShell({ variant, children }: AppShellProps) {
     router.replace('/login');
   };
 
-  const navItems = variant === 'admin' ? ADMIN_NAV_ITEMS : PORTAL_NAV_ITEMS;
+  const navItems = useMemo(() => {
+    const items = variant === 'admin' ? ADMIN_NAV_ITEMS : PORTAL_NAV_ITEMS;
+    if (!user?.role) return items;
+    return items.filter(
+      (item) => !item.allowedRoles || item.allowedRoles.includes(user.role),
+    );
+  }, [user?.role, variant]);
   const workspaceLabel = variant === 'admin' ? t('nav.adminLabel') : t('nav.portalLabel');
 
   const renderNavLinks = (isCollapsed: boolean, onNavigate?: () => void) => (
     <nav className="flex-1 space-y-1 overflow-y-auto px-2 py-3">
       {navItems.map((item) => {
         const Icon = item.icon;
-        const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
+        const isActive = item.exact
+          ? pathname === item.href
+          : pathname === item.href || pathname.startsWith(`${item.href}/`);
         return (
           <Link
             key={item.href}
