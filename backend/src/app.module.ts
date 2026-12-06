@@ -3,12 +3,20 @@ import { ConfigModule } from '@nestjs/config';
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { LoggerModule } from 'nestjs-pino';
+import { CommonAuthModule } from './common/common-auth.module';
 import { GlobalExceptionFilter } from './common/filters/global-exception.filter';
 import { HealthModule } from './common/health/health.module';
 import { ResponseEnvelopeInterceptor } from './common/interceptors/response-envelope.interceptor';
 import { RequestIdMiddleware, type RequestWithId } from './common/middleware/request-id.middleware';
 import { validateEnv } from './config/env.schema';
 import { DatabaseModule } from './infrastructure/database/database.module';
+import { AuthRbacModule } from './modules/auth-rbac/auth-rbac.module';
+import { ClauseRulesModule } from './modules/clause-rules/clause-rules.module';
+import { ClauseScannerModule } from './modules/clause-scanner/clause-scanner.module';
+import { EscrowLedgerModule } from './modules/escrow-ledger/escrow-ledger.module';
+import { PactTemplatesModule } from './modules/pact-templates/pact-templates.module';
+import { PactsLifecycleModule } from './modules/pacts-lifecycle/pacts-lifecycle.module';
+import { UsersProfilesModule } from './modules/users-profiles/users-profiles.module';
 
 @Module({
   imports: [
@@ -36,7 +44,15 @@ import { DatabaseModule } from './infrastructure/database/database.module';
       },
     ]),
     DatabaseModule,
+    CommonAuthModule,
     HealthModule,
+    AuthRbacModule,
+    UsersProfilesModule,
+    EscrowLedgerModule,
+    ClauseRulesModule,
+    ClauseScannerModule,
+    PactTemplatesModule,
+    PactsLifecycleModule,
   ],
   providers: [
     {

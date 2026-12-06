@@ -9,6 +9,7 @@ import { ThrottlerException } from '@nestjs/throttler';
 import type { Response } from 'express';
 import { Logger } from 'nestjs-pino';
 import { AppException, type ErrorCode } from '../exceptions/app.exception';
+import { DomainError } from '../exceptions/domain.error';
 import type { RequestWithId } from '../middleware/request-id.middleware';
 
 interface ErrorEnvelope {
@@ -51,6 +52,14 @@ export class GlobalExceptionFilter implements ExceptionFilter {
     if (exception instanceof AppException) {
       return {
         statusCode: exception.getStatus(),
+        code: exception.code,
+        details: exception.details,
+      };
+    }
+
+    if (exception instanceof DomainError) {
+      return {
+        statusCode: exception.statusCode,
         code: exception.code,
         details: exception.details,
       };
